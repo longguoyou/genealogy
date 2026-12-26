@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e7">
+<title>族谱大全 · 中华姓氏源流全民共建</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23a63a2e'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23f6f1e7' font-family='serif'%3E族%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --paper:#f6f1e7; --paper2:#fffdf8; --paper3:#efe8da;
+  --ink:#232019; --ink2:#5d554a; --ink3:#928a7c;
+  --line:#e3d9c6; --line2:#d6cab2;
+  --seal:#a63a2e; --seal2:#c2503f; --seal-soft:#f7e7e2;
+  --jade:#3f6b57; --jade-soft:#e6efe9;
+  --gold:#a9812f;
+  --shadow:0 2px 10px rgba(74,58,32,.07), 0 12px 30px rgba(74,58,32,.06);
+  --serif:"Noto Serif SC","Songti SC",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans); color:var(--ink); background:var(--paper);
+  font-size:15px; line-height:1.62;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(166,58,46,.05), transparent 45%),
+    radial-gradient(circle at 88% 92%, rgba(63,107,87,.05), transparent 45%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:15px;color:inherit}
+::selection{background:var(--seal-soft)}
+
+/* ===== 布局骨架 ===== */
+.shell{max-width:760px;margin:0 auto;padding:0 16px 96px}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(246,241,231,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.seal{
+  width:30px;height:30px;border-radius:6px;background:var(--seal);color:#fbf6ec;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:18px;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+  flex:0 0 auto;
+}
+.brand-t{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.06em}
+.brand-s{font-size:11px;color:var(--ink3);letter-spacing:.14em}
+.icon-btn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--ink2);
+  background:var(--paper2);flex:0 0 auto;
+}
+.icon-btn:active{transform:scale(.94)}
+.avatar{
+  width:32px;height:32px;border-radius:50%;background:var(--jade);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex:0 0 auto;
+}
+
+/* ===== 底部导航 ===== */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(255,253,248,.95);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar-in{max-width:760px;margin:0 auto;display:flex}
+.tab{
+  flex:1;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:var(--ink3);font-size:11px;letter-spacing:.04em;
+}
+.tab svg{width:21px;height:21px;stroke-width:1.6}
+.tab.on{color:var(--seal)}
+.tab.on svg{stroke:var(--seal)}
+
+/* ===== 首页搜索 ===== */
+.home{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;padding:26px 0 40px}
+.home-logo{text-align:center;margin-bottom:22px}
+.home-seal{
+  width:66px;height:66px;border-radius:12px;background:var(--seal);color:#fbf6ec;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  font-family:var(--serif);font-size:38px;font-weight:700;line-height:1;
+  box-shadow:0 10px 24px rgba(166,58,46,.26), inset 0 0 0 2px rgba(255,255,255,.3);
+}
+.home-title{font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:.16em;margin:0 0 6px;text-indent:.16em}
+.home-sub{color:var(--ink3);font-size:12.5px;letter-spacing:.22em}
+.searchbox{
+  display:flex;align-items:center;gap:8px;background:var(--paper2);
+  border:1px solid var(--line2);border-radius:999px;padding:5px 5px 5px 18px;
+  box-shadow:var(--shadow);margin:24px 0 12px;
+}
+.searchbox:focus-within{border-color:var(--seal);box-shadow:0 0 0 3px var(--seal-soft),var(--shadow)}
+.searchbox svg{width:18px;height:18px;stroke:var(--ink3);flex:0 0 auto}
+.searchbox input{
+  flex:1;min-width:0;border:0;outline:0;background:none;padding:9px 0;font-size:16px;
+}
+.searchbox input::placeholder{color:#b3aa99}
+.btn-go{
+  background:var(--seal);color:#fff;border-radius:999px;padding:9px 20px;font-size:14px;
+  letter-spacing:.08em;flex:0 0 auto;
+}
+.btn-go:active{background:var(--seal2)}
+.loc-row{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);flex-wrap:wrap}
+.loc-row svg{width:13px;height:13px;stroke:var(--seal)}
+.hot{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.hot-chip{
+  padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--paper2);
+  font-size:13px;color:var(--ink2);font-family:var(--serif);
+}
+.hot-chip:active{border-color:var(--seal);color:var(--seal)}
+.stats{display:flex;gap:0;margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{flex:1;text-align:center;padding:14px 4px}
+.stat b{display:block;font-family:var(--serif);font-size:20px;color:var(--seal);font-weight:700}
+.stat span{font-size:11px;color:var(--ink3);letter-spacing:.06em}
+.stat+.stat{border-left:1px solid var(--line)}
+.foot-note{text-align:center;font-size:11px;color:#b0a795;margin-top:22px;line-height:1.9}
+
+/* ===== 通用卡片 ===== */
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.sec-h h2{font-family:var(--serif);font-size:16px;font-weight:700;margin:0;letter-spacing:.04em}
+.sec-h .more{margin-left:auto;font-size:12px;color:var(--ink3)}
+.card{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.card+.card{margin-top:10px}
+.page-h{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+.page-h h1{font-family:var(--serif);font-size:19px;font-weight:700;margin:0;letter-spacing:.04em}
+.back{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--paper2);flex:0 0 auto}
+.back svg{width:16px;height:16px;stroke:var(--ink2)}
+.crumb{font-size:12px;color:var(--ink3);padding:2px 0 12px}
+
+/* 层级徽标 */
+.lv{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;font-size:12px;font-weight:700;font-family:var(--serif);flex:0 0 auto}
+.lv-1{background:var(--seal);color:#fff}
+.lv-2{background:#c9764f;color:#fff}
+.lv-3{background:#d8a25a;color:#fff}
+.lv-4{background:#b9a06a;color:#fff}
+.lv-5{background:#9aa98c;color:#fff}
+.lv-6{background:#7d8c86;color:#fff}
+
+/* 谱系卡 */
+.rec{display:flex;gap:12px;align-items:flex-start}
+.rec-main{flex:1;min-width:0}
+.rec-t{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.rec-t b{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.03em}
+.badge{font-size:10.5px;padding:1px 7px;border-radius:5px;letter-spacing:.04em;white-space:nowrap}
+.b-hit{background:var(--seal-soft);color:var(--seal);border:1px solid #edd3cb}
+.b-ok{background:var(--jade-soft);color:var(--jade);border:1px solid #cfe0d6}
+.b-wait{background:#f6ecd8;color:#8b6b23;border:1px solid #eadfc2}
+.b-far{background:#eef0f2;color:#6a747c;border:1px solid #dde2e6}
+.rec-path{font-size:12px;color:var(--ink3);margin-top:5px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.rec-path svg{width:11px;height:11px;stroke:currentColor;opacity:.7}
+.rec-meta{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.75}
+.rec-meta em{font-style:normal;color:var(--ink3);font-size:11.5px}
+.rec-acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.btn{
+  padding:7px 15px;border-radius:9px;font-size:13px;border:1px solid var(--line2);
+  background:var(--paper2);color:var(--ink2);letter-spacing:.03em;
+}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--seal);border-color:var(--seal);color:#fff}
+.btn-g{background:var(--jade-soft);border-color:#cfe0d6;color:var(--jade)}
+.btn-s{padding:5px 11px;font-size:12px;border-radius:8px}
+
+/* 空态 / 提示条 */
+.empty{text-align:center;padding:34px 18px;border:1px dashed var(--line2);border-radius:14px;background:rgba(255,253,248,.6)}
+.empty .e-i{font-family:var(--serif);font-size:30px;color:#cbbfa5;line-height:1}
+.empty h3{font-family:var(--serif);font-size:15px;margin:12px 0 6px;font-weight:700}
+.empty p{font-size:12.5px;color:var(--ink3);margin:0 0 14px}
+.tip{
+  display:flex;gap:9px;background:linear-gradient(180deg,#fbf3ec,#f8eee7);
+  border:1px solid #eed9cf;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#7d5442;line-height:1.7;
+}
+.tip svg{width:15px;height:15px;stroke:var(--seal);flex:0 0 auto;margin-top:2px}
+.tip b{color:var(--seal)}
+
+/* ===== 世系树 ===== */
+.hero{background:linear-gradient(160deg,#fffdf8,#f7efe0);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.hero-top{display:flex;gap:12px;align-items:flex-start}
+.hero-t b{font-family:var(--serif);font-size:21px;font-weight:900;letter-spacing:.05em;display:block;line-height:1.3}
+.hero-t span{font-size:12px;color:var(--ink3);letter-spacing:.1em}
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.hero-grid div{background:rgba(255,253,248,.85);padding:9px 6px;text-align:center}
+.hero-grid b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink)}
+.hero-grid span{font-size:10.5px;color:var(--ink3)}
+.route{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.route .node{font-size:12px;background:var(--paper3);border-radius:6px;padding:3px 8px;color:var(--ink2)}
+.route .node.cur{background:var(--seal);color:#fff}
+.route .rseg{display:inline-flex;align-items:center;gap:6px}
+.route .ar{color:#c3b79f;font-size:11px}
+.gen-wrap{margin-top:18px;position:relative;padding-left:34px}
+.gen-wrap::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,transparent,var(--line2) 8%,var(--line2) 92%,transparent)}
+.gen{position:relative;padding:0 0 16px}
+.gen-no{
+  position:absolute;left:-34px;top:1px;width:27px;height:27px;border-radius:50%;
+  background:var(--paper2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--ink2);font-family:var(--serif);z-index:2;
+}
+.gen.src-far .gen-no{border-style:dashed;border-color:#b9c9be;color:var(--jade)}
+.gen.src-local .gen-no{background:var(--seal);border-color:var(--seal);color:#fff}
+.gen-body{background:var(--paper2);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.gen-name{font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.04em}
+.gen-tag{font-size:10.5px;color:var(--ink3);margin-left:6px}
+.gen-meta{display:block;font-size:12px;color:var(--ink2);margin-top:3px}
+.gen-note{display:block;font-size:11.5px;color:var(--ink3);margin-top:2px}
+.gen-more{
+  display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border:1px dashed var(--line2);
+  border-radius:10px;font-size:12px;color:var(--ink3);background:rgba(255,253,248,.5);
+}
+
+/* ===== 流程 / 时间线 ===== */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:6px}
+.flow-step{flex:1;text-align:center;position:relative;padding:0 3px}
+.flow-step .ring{
+  width:34px;height:34px;border-radius:50%;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:14px;border:1px solid var(--line2);background:var(--paper2);color:var(--ink2);
+}
+.flow-step.done .ring{background:var(--seal);color:#fff;border-color:var(--seal)}
+.flow-step.now .ring{background:var(--paper2);color:var(--seal);border-color:var(--seal);box-shadow:0 0 0 4px var(--seal-soft)}
+.flow-step b{display:block;font-size:12.5px;font-weight:500}
+.flow-step span{font-size:10.5px;color:var(--ink3)}
+.flow-line{position:absolute;top:17px;left:50%;width:100%;height:1px;background:var(--line2);z-index:-1}
+.cycle{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.cy{font-size:11.5px;padding:4px 9px;border-radius:6px;background:var(--paper3);color:var(--ink2)}
+.cy.acc{background:var(--seal-soft);color:var(--seal)}
+
+.task{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.task:last-child{border-bottom:0}
+.task-ic{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:var(--serif);flex:0 0 auto}
+.ic-t{background:var(--seal-soft);color:var(--seal)}
+.ic-h{background:#eaf0f4;color:#4a6b80}
+.ic-g{background:var(--jade-soft);color:var(--jade)}
+.task-b{flex:1;min-width:0}
+.task-b p{margin:0;font-size:13.5px;line-height:1.6}
+.task-b small{color:var(--ink3);font-size:11.5px}
+
+/* 负责人树 */
+.tree-v{padding-left:4px}
+.tv-row{display:flex;gap:10px;align-items:center;padding:8px 0;position:relative}
+.tv-row::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:1px;background:var(--line)}
+.tv-row:first-child::before{top:50%}
+.tv-row:last-child::before{bottom:50%}
+.tv-dot{width:27px;height:27px;border-radius:50%;background:var(--paper2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:11px;font-family:var(--serif);color:var(--ink2);position:relative;z-index:2;flex:0 0 auto}
+.tv-dot.cur{background:var(--seal);color:#fff;border-color:var(--seal)}
+.tv-txt{flex:1;min-width:0}
+.tv-txt b{font-size:13.5px;font-weight:500}
+.tv-txt span{display:block;font-size:11.5px;color:var(--ink3)}
+.upd-dot{width:6px;height:6px;border-radius:50%;background:var(--seal);flex:0 0 auto;box-shadow:0 0 0 3px var(--seal-soft)}
+
+/* 公告 */
+.notice{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.notice:last-child{border-bottom:0}
+.n-lv{font-size:10.5px;padding:1px 6px;border-radius:4px;background:var(--paper3);color:var(--ink2);height:fit-content;white-space:nowrap;flex:0 0 auto;margin-top:2px}
+.n-b{flex:1;min-width:0}
+.n-b p{margin:0;font-size:13px;line-height:1.6}
+.n-b small{color:var(--ink3);font-size:11px}
+
+/* 表单 */
+.form{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;color:var(--ink2);letter-spacing:.03em}
+.field label i{color:var(--seal);font-style:normal;margin-left:2px}
+.field input,.field textarea,.field select{
+  border:1px solid var(--line2);border-radius:10px;background:var(--paper2);
+  padding:10px 12px;outline:0;width:100%;transition:.15s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--seal);box-shadow:0 0 0 3px var(--seal-soft)}
+.field textarea{min-height:76px;resize:vertical;line-height:1.6}
+.field .hint{font-size:11px;color:var(--ink3)}
+.field-row{display:flex;gap:10px}
+.field-row .field{flex:1}
+.lv-pick{display:flex;gap:6px;flex-wrap:wrap}
+.lv-pick button{
+  font-size:12px;padding:6px 11px;border-radius:8px;border:1px solid var(--line2);
+  background:var(--paper2);color:var(--ink2);
+}
+.lv-pick button.on{background:var(--seal);border-color:var(--seal);color:#fff}
+.lv-pick button:disabled{opacity:.42;cursor:not-allowed}
+.submit-row{display:flex;gap:10px;margin-top:6px}
+.submit-row .btn{flex:1;text-align:center;padding:12px}
+
+/* 归档大全 */
+.year-tabs{display:flex;gap:8px;margin:6px 0 14px;overflow-x:auto;padding-bottom:4px}
+.yt{
+  flex:0 0 auto;padding:8px 15px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--paper2);font-size:13px;color:var(--ink2);font-family:var(--serif);
+}
+.yt.on{background:var(--ink);border-color:var(--ink);color:#f8f3e8}
+.yt small{display:block;font-size:9.5px;opacity:.6;letter-spacing:.04em;font-family:var(--sans)}
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--paper2);overflow:hidden;margin-bottom:9px}
+.acc-h{display:flex;align-items:center;gap:10px;padding:12px 14px;width:100%;text-align:left}
+.acc-h b{font-family:var(--serif);font-size:14.5px;font-weight:700;letter-spacing:.03em}
+.acc-h .cnt{margin-left:auto;font-size:11.5px;color:var(--ink3)}
+.acc-h svg{width:14px;height:14px;stroke:var(--ink3);transition:.22s}
+.acc.open .acc-h svg{transform:rotate(180deg)}
+.acc-b{display:none;padding:0 14px 13px;border-top:1px dashed transparent}
+.acc.open .acc-b{display:block;border-top-color:var(--line)}
+.sub-acc{border-left:1px solid var(--line);padding-left:10px;margin-top:8px}
+.acc-l2{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:13px;color:var(--ink2);width:100%;text-align:left}
+.acc-l2 .cnt{margin-left:auto;color:var(--ink3);font-size:11.5px}
+.sur-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}
+.sur{font-family:var(--serif);font-size:13px;padding:5px 11px;border-radius:7px;background:var(--paper3);color:var(--ink2)}
+.sur em{font-style:normal;font-size:10px;color:var(--ink3);margin-left:3px}
+.pinyin{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.pinyin button{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--paper2);
+  font-size:12.5px;color:var(--ink2);font-family:var(--serif);
+}
+.pinyin button.on{background:var(--seal);border-color:var(--seal);color:#fff}
+.pinyin button.off{opacity:.3}
+
+/* 我的 */
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.stat3 div{background:var(--paper2);border:1px solid var(--line);border-radius:11px;padding:12px 8px;text-align:center}
+.stat3 b{display:block;font-family:var(--serif);font-size:19px;color:var(--seal)}
+.stat3 span{font-size:11px;color:var(--ink3)}
+.mine-item{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.mine-item:last-child{border-bottom:0}
+.mine-b{flex:1;min-width:0}
+.mine-b p{margin:0;font-family:var(--serif);font-size:14.5px;font-weight:700}
+.mine-b small{color:var(--ink3);font-size:11.5px}
+.del{font-size:11.5px;color:#a2554a;padding:5px 10px;border:1px solid #e8cfc9;border-radius:7px;background:#fdf4f2;flex:0 0 auto}
+.lock{font-size:11.5px;color:var(--ink3);display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.lock svg{width:12px;height:12px;stroke:currentColor}
+
+/* ===== 迁徙时空轴 ===== */
+.mapcard{padding:4px 2px}
+.tline{padding:2px 0 2px}
+.tr-row{display:grid;grid-template-columns:76px 18px 1fr;gap:8px;position:relative;padding-bottom:15px}
+.tr-row:last-child{padding-bottom:2px}
+.tr-row::before{content:"";position:absolute;left:93px;top:15px;bottom:-1px;width:1px;background:var(--line2)}
+.tr-row:last-child::before{display:none}
+.tr-age{font-size:10.5px;color:var(--ink3);text-align:right;padding-top:2px;line-height:1.4}
+.tr-dot{width:9px;height:9px;border-radius:50%;background:var(--paper2);border:1px solid #c9bca4;margin:5px auto 0}
+.tr-dot.on{background:var(--seal);border-color:var(--seal);box-shadow:0 0 0 4px var(--seal-soft)}
+.tr-txt b{display:block;font-family:var(--serif);font-size:13.5px;font-weight:700;line-height:1.4}
+.tr-txt small{font-size:11px;color:var(--ink3);line-height:1.5}
+.map-legend{display:flex;gap:12px;padding:8px 2px 2px;font-size:10.5px;color:var(--ink3);flex-wrap:wrap}
+.map-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
+
+/* ===== 证据材料 ===== */
+.ev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
+.ev-item{border:1px solid var(--line);border-radius:11px;background:var(--paper2);padding:10px;display:flex;gap:9px;align-items:flex-start}
+.ev-ic{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto;font-family:var(--serif)}
+.ev-item b{display:block;font-size:12.5px;font-weight:500;line-height:1.4}
+.ev-item small{font-size:10.5px;color:var(--ink3);line-height:1.5;display:block}
+.ev-ok{background:var(--jade-soft);color:var(--jade)}
+.ev-no{background:#f2efea;color:var(--ink3)}
+.ev-warn{background:#f6ecd8;color:#8b6b23}
+.upload{border:1px dashed var(--line2);border-radius:11px;padding:12px;display:flex;gap:10px;align-items:center;background:rgba(255,253,248,.6);cursor:pointer}
+.upload svg{width:20px;height:20px;stroke:var(--ink3);flex:0 0 auto}
+.upload b{display:block;font-size:13px;font-weight:500}
+.upload small{font-size:11px;color:var(--ink3)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.thumb{position:relative;width:66px;height:66px;border-radius:9px;overflow:hidden;border:1px solid var(--line2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb span{position:absolute;left:0;right:0;bottom:0;background:rgba(35,32,25,.66);color:#fff;font-size:9px;padding:2px 4px;text-align:center}
+
+/* ===== 溯源快照 / 时间线 ===== */
+.chain{position:relative;padding-left:26px}
+.chain::before{content:"";position:absolute;left:8px;top:9px;bottom:9px;width:1px;background:var(--line2)}
+.ch{position:relative;padding:0 0 15px}
+.ch:last-child{padding-bottom:0}
+.ch-dot{position:absolute;left:-26px;top:2px;width:17px;height:17px;border-radius:50%;background:var(--paper2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--ink2);font-family:var(--serif)}
+.ch.acc .ch-dot{background:var(--seal);border-color:var(--seal);color:#fff}
+.ch.wait .ch-dot{border-color:#d9c49a;color:#8b6b23;background:#fbf4e6}
+.ch-t{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.ch-t b{font-size:13.5px;font-weight:500}
+.ch-t span{font-size:11px;color:var(--ink3)}
+.ch-d{font-size:12px;color:var(--ink2);margin-top:2px;line-height:1.6}
+.hash{
+  font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#6b7f70;
+  background:#f1f4f1;border:1px solid #dfe7e1;border-radius:5px;padding:2px 6px;
+  display:inline-block;margin-top:5px;word-break:break-all;
+}
+.void{opacity:.62}
+.void .mine-b p{text-decoration:line-through}
+
+/* 版本锁 */
+.lockbar{display:flex;gap:8px;align-items:center;background:var(--jade-soft);border:1px solid #cfe0d6;border-radius:10px;padding:9px 12px;font-size:12px;color:var(--jade);margin-bottom:10px}
+.lockbar svg{width:14px;height:14px;stroke:currentColor;flex:0 0 auto}
+
+/* 子标签 */
+.subtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;-webkit-overflow-scrolling:touch}
+.subtabs::-webkit-scrollbar{display:none}
+.subtab{
+  flex:0 0 auto;padding:6px 8px;border-radius:999px;border:1px solid var(--line2);
+  background:var(--paper2);color:var(--ink2);font-size:11.5px;white-space:nowrap;
+}
+.subtab.on{background:var(--ink);border-color:var(--ink);color:#f8f3e8}
+
+/* 公约正文 */
+.conv-wrap{font-size:12.5px;line-height:1.8;color:var(--ink2)}
+.conv-ch{margin-bottom:16px}
+.conv-ch:last-child{margin-bottom:4px}
+.conv-ch h3{
+  font-family:var(--serif);font-size:14.5px;font-weight:700;color:var(--ink);
+  margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line);letter-spacing:.06em;
+}
+.conv-art{margin-bottom:9px}
+.conv-n{font-size:12.5px;color:var(--seal);font-weight:500;margin-bottom:2px;letter-spacing:.03em}
+.conv-art p{margin:0}
+.conv-art b{color:var(--ink);font-weight:600}
+.conv-list{margin:5px 0;padding-left:16px;line-height:1.85}
+.conv-list li{margin-bottom:2px}
+.conv-list b{color:var(--ink);font-weight:500;display:inline-block;min-width:18px}
+
+/* 遮罩 & toast */
+.mask{position:fixed;inset:0;background:rgba(35,32,25,.42);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.mask.on{display:flex}
+.sheet{background:var(--paper2);width:100%;max-width:760px;border-radius:18px 18px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{font-family:var(--serif);font-size:15px;margin:0 0 4px}
+.sheet p{font-size:12px;color:var(--ink3);margin:0 0 12px}
+.sheet-item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.sheet-item:last-of-type{border-bottom:0}
+.sheet-item .si-b{flex:1;min-width:0}
+.sheet-item b{font-size:14px;font-weight:500;display:block}
+.sheet-item span{font-size:11.5px;color:var(--ink3)}
+.sheet-item.cur{color:var(--seal)}
+.toast{
+  position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);
+  background:rgba(35,32,25,.92);color:#f8f3e8;padding:10px 18px;border-radius:11px;font-size:13px;
+  opacity:0;pointer-events:none;transition:.28s;z-index:80;max-width:82vw;text-align:center;line-height:1.5;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" id="brandHome" role="button">
+      <div class="seal">族</div>
+      <div>
+        <div class="brand-t">族谱大全</div>
+        <div class="brand-s">中华姓氏源流</div>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnLoc" title="当前定位">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    </button>
+    <div class="avatar">龙</div>
+  </div>
+</header>
+
+<main class="shell" id="app"></main>
+
+<nav class="tabbar">
+  <div class="tabbar-in">
+    <a class="tab on" href="#/home" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>查谱</span>
+    </a>
+    <a class="tab" href="#/archive" data-tab="archive">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2Z"/><path d="M8 7h8M8 11h8"/></svg>
+      <span>大全</span>
+    </a>
+    <a class="tab" href="#/review" data-tab="review">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+      <span>审核</span>
+    </a>
+    <a class="tab" href="#/mine" data-tab="mine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <span>我的</span>
+    </a>
+  </div>
+</nav>
+
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   族谱大全 · 单页 H5 原型
+   数据全部内联（示例数据），交互结果写入 localStorage
+   ============================================================ */
+
+/* ---------- 1. 常量与示例数据 ---------- */
+var LV_RANK = { village:1, township:2, town:3, county:4, city:5, province:6 };
+var LV_LABEL = { village:'村', township:'乡', town:'镇', county:'县·区', city:'市', province:'省' };
+var LV_NAME  = { village:'村级', township:'乡级', town:'镇级', county:'县区级', city:'市级', province:'省级' };
+var LV_TIP   = { village:'本村', township:'本乡', town:'本镇', county:'本县区', city:'本市', province:'本省' };
+
+/* 定位预设：模拟「我在本村」与「我去到祖籍地」两种场景 */
+var LOC_PRESETS = [
+  { id:'bogang', label:'壆岗村 · 沙井 · 深圳', addr:'广东省 深圳市 宝安区 沙井街道 壆岗村',
+    path:['广东省','深圳市','宝安区','沙井街道','壆岗村'], note:'常住地（当前定位）' },
+  { id:'weihui', label:'卫辉市 · 新乡 · 河南', addr:'河南省 新乡市 卫辉市',
+    path:['河南省','新乡市','卫辉市'], note:'祖籍地（南迁起点）' },
+  { id:'zhuji', label:'珠玑巷 · 南雄 · 广东', addr:'广东省 韶关市 南雄市 珠玑镇 珠玑巷',
+    path:['广东省','韶关市','南雄市','珠玑镇','珠玑巷'], note:'中转地（南迁通道）' }
+];
+
+/* 族谱库（示例） */
+var SEED_RECORDS = [
+  { id:'r-bogang', surname:'龙', title:'壆岗村龙氏', scope:'village',
+    path:['广东省','深圳市','宝安区','沙井街道','壆岗村'],
+    hall:'敦本堂', founder:'龙近贤', gen:18, members:412, branches:3,
+    updated:'2026-11-20', by:'龙锦堂（村负责人）', status:'verified',
+    route:['河南卫辉','江西吉水','南雄珠玑巷','东莞大汾','宝安壆岗'],
+    dna:'O-F8 · 3 人已测',
+    intro:'明万历年间由东莞大汾迁居壆岗，以渔农为业，历传十八世，分长房、二房、三房三支。' },
+
+  { id:'r-shajing', surname:'龙', title:'沙井龙氏合族', scope:'town',
+    path:['广东省','深圳市','宝安区','沙井街道'],
+    hall:'敦本堂', founder:'龙近贤', gen:18, members:1860, branches:9,
+    updated:'2026-10-08', by:'龙海筹（镇负责人）', status:'verified',
+    route:['南雄珠玑巷','东莞大汾','沙井'],
+    intro:'辖沙井街道内九支龙氏，含壆岗、后亭、步涌等村落，共用「敦本堂」堂号。' },
+
+  { id:'r-baoan', surname:'龙', title:'宝安龙氏', scope:'county',
+    path:['广东省','深圳市','宝安区'],
+    hall:'敦本堂', founder:'龙仕明', gen:22, members:3400, branches:14,
+    updated:'2026-09-15', by:'龙伯谦（区负责人）', status:'verified',
+    route:['南雄珠玑巷','东莞','宝安'],
+    intro:'宝安龙氏总谱，统辖十四支，现任区负责人主持年度核对。' },
+
+  { id:'r-shenzhen', surname:'龙', title:'深圳龙氏', scope:'city',
+    path:['广东省','深圳市'],
+    hall:'敦本堂', founder:'龙仕明', gen:22, members:6200, branches:21,
+    updated:'2026-08-01', by:'龙伟成（市负责人）', status:'verified',
+    route:['南雄珠玑巷','东莞','深圳'],
+    intro:'深圳市域龙氏，含宝安、龙岗、坪山三区支系。' },
+
+  { id:'r-guangdong', surname:'龙', title:'广东龙氏总谱', scope:'province',
+    path:['广东省'],
+    hall:'敦本堂', founder:'龙伯高', gen:68, members:128000, branches:126,
+    updated:'2026-07-12', by:'龙耀南（省负责人）', status:'verified',
+    route:['陕西','河南卫辉','江西吉水','南雄珠玑巷','广东各地'],
+    intro:'广东龙氏通谱，上溯东汉零陵太守龙伯高，下分粤中、粤东、粤西三大房。' },
+
+  { id:'r-weihui', surname:'龙', title:'卫辉龙氏', scope:'city',
+    path:['河南省','新乡市','卫辉市'],
+    hall:'世德堂', founder:'龙伯高', gen:71, members:9800, branches:11,
+    updated:'2026-06-18', by:'龙振邦（市负责人）', status:'verified',
+    route:['陕西京兆','河南卫辉'],
+    intro:'龙氏南迁起点之一，东汉龙伯高后裔世居于此，谱载有南迁各支去向。' },
+
+  { id:'r-zhuji', surname:'龙', title:'珠玑巷龙氏', scope:'town',
+    path:['广东省','韶关市','南雄市','珠玑镇'],
+    hall:'世德堂', founder:'龙云从', gen:42, members:2300, branches:6,
+    updated:'2026-05-30', by:'龙兆祥（镇负责人）', status:'pending',
+    route:['江西吉水','南雄珠玑巷'],
+    intro:'南宋末年南迁中转站支系，谱中记有「各房散居广府」名录，是南雄—珠三角对谱的关键节点。' },
+
+  { id:'r-chen-gang', surname:'陈', title:'壆岗村陈氏', scope:'village',
+    path:['广东省','深圳市','宝安区','沙井街道','壆岗村'],
+    hall:'颖川堂', founder:'陈必达', gen:16, members:238, branches:2,
+    updated:'2026-10-22', by:'陈树根（村负责人）', status:'verified',
+    route:['福建莆田','潮州','宝安'],
+    intro:'清康熙年间自潮州迁入，与龙氏共居一村，村内两姓互有姻亲。' },
+
+  { id:'r-huang', surname:'黄', title:'沙井黄氏', scope:'town',
+    path:['广东省','深圳市','宝安区','沙井街道'],
+    hall:'江夏堂', founder:'黄峭山', gen:31, members:5200, branches:12,
+    updated:'2026-09-02', by:'黄志明（镇负责人）', status:'verified',
+    route:['河南潢川','福建邵武','宝安'],
+    intro:'江夏黄氏分支，沙井一带大姓。' },
+
+  { id:'r-li', surname:'李', title:'宝安李氏', scope:'county',
+    path:['广东省','深圳市','宝安区'],
+    hall:'陇西堂', founder:'李火德', gen:28, members:7600, branches:19,
+    updated:'2026-08-19', by:'李建华（区负责人）', status:'verified',
+    route:['甘肃陇西','福建上杭','宝安'],
+    intro:'陇西堂李氏，宝安、光明两片区合谱。' },
+
+  { id:'r-zhang', surname:'张', title:'深圳张氏', scope:'city',
+    path:['广东省','深圳市'],
+    hall:'清河堂', founder:'张化孙', gen:26, members:9100, branches:23,
+    updated:'2026-07-25', by:'张国强（市负责人）', status:'verified',
+    route:['河北清河','福建上杭','深圳'],
+    intro:'清河堂张氏，深圳各支合谱。' },
+
+  { id:'r-wang', surname:'王', title:'广东王氏总谱', scope:'province',
+    path:['广东省'],
+    hall:'三槐堂', founder:'王审知', gen:48, members:210000, branches:214,
+    updated:'2026-06-30', by:'王振南（省负责人）', status:'verified',
+    route:['山西太原','河南固始','福建','广东'],
+    intro:'三槐堂王氏，广东全省通谱。' },
+
+  { id:'r-lin', surname:'林', title:'宝安林氏', scope:'county',
+    path:['广东省','深圳市','宝安区'],
+    hall:'西河堂', founder:'林禄', gen:34, members:4300, branches:8,
+    updated:'2026-08-11', by:'林文彬（区负责人）', status:'pending',
+    route:['河南卫辉','福建晋安','宝安'],
+    intro:'西河堂林氏，宝安支系。' },
+
+  { id:'r-liang', surname:'梁', title:'沙井梁氏', scope:'town',
+    path:['广东省','深圳市','宝安区','沙井街道'],
+    hall:'安定堂', founder:'梁克家', gen:24, members:1600, branches:5,
+    updated:'2026-09-27', by:'梁国平（镇负责人）', status:'verified',
+    route:['甘肃安定','福建','宝安'],
+    intro:'安定堂梁氏，沙井支系。' },
+
+  { id:'r-wu', surname:'吴', title:'深圳吴氏', scope:'city',
+    path:['广东省','深圳市'],
+    hall:'延陵堂', founder:'吴泰伯', gen:39, members:5800, branches:15,
+    updated:'2026-07-06', by:'吴启明（市负责人）', status:'verified',
+    route:['江苏无锡','福建','深圳'],
+    intro:'延陵堂吴氏，深圳合谱。' }
+];
+
+/* 壆岗龙氏世系（示例：1—18 世） */
+var LINEAGE_BOGANG = [
+  { gen:1, name:'龙近贤', era:'明·万历', place:'东莞大汾 → 壆岗', branch:'始祖', note:'携三子迁壆岗，立敦本堂', src:'local' },
+  { gen:2, name:'龙守拙', era:'明·天启', place:'壆岗', branch:'长房', note:'承父业，垦沙田百余亩', src:'local' },
+  { gen:3, name:'龙应元', era:'明·崇祯', place:'壆岗', branch:'长房', note:'始修草谱，记世系于族册', src:'local' },
+  { gen:4, name:'龙士俊', era:'清·顺治', place:'壆岗', branch:'长房', note:'海禁迁界，一度徙归善', src:'local' },
+  { gen:5, name:'龙文焕', era:'清·康熙', place:'壆岗', branch:'长房', note:'复界返乡，重立祠堂', src:'local' },
+  { gen:6, name:'龙元亨', era:'清·雍正', place:'壆岗', branch:'长房', note:'—', src:'local' },
+  { gen:7, name:'龙必昌', era:'清·乾隆', place:'壆岗', branch:'长房', note:'分二房、三房', src:'local' },
+  { gen:8, name:'龙德昌', era:'清·乾隆', place:'壆岗', branch:'二房', note:'—', src:'local' },
+  { gen:9, name:'龙世昌', era:'清·嘉庆', place:'壆岗', branch:'三房', note:'—', src:'local' },
+  { gen:10, name:'龙耀祖', era:'清·道光', place:'壆岗', branch:'长房', note:'倡建书室', src:'local' },
+  { gen:11, name:'龙承恩', era:'清·咸丰', place:'壆岗', branch:'长房', note:'—', src:'local' },
+  { gen:12, name:'龙启瑞', era:'清·同治', place:'壆岗', branch:'二房', note:'—', src:'local' },
+  { gen:13, name:'龙兆祥', era:'清·光绪', place:'壆岗', branch:'长房', note:'赴香港谋生，支系外迁', src:'local' },
+  { gen:14, name:'龙锦荣', era:'民国', place:'壆岗', branch:'长房', note:'—', src:'local' },
+  { gen:15, name:'龙海筹', era:'民国 — 共和', place:'壆岗', branch:'长房', note:'主持 1998 年续谱', src:'local' },
+  { gen:16, name:'龙伯谦', era:'共和', place:'壆岗 / 深圳', branch:'二房', note:'区负责人', src:'local' },
+  { gen:17, name:'龙锦堂', era:'共和', place:'壆岗', branch:'长房', note:'现任村负责人，主持本次补录', src:'local' },
+  { gen:18, name:'龙小明', era:'共和', place:'壆岗', branch:'长房', note:'本机用户（第 18 世）', src:'me' }
+];
+
+/* 远祖接续链（省谱上溯，异地对接而来） */
+var LINEAGE_FAR = [
+  { gen:'—', name:'龙伯高', era:'东汉', place:'陕西京兆 → 零陵', branch:'一世祖', note:'零陵太守，龙氏南迁共祖', src:'far' },
+  { gen:'—', name:'龙述', era:'东汉', place:'零陵', branch:'二世', note:'谱载「世德堂」源流', src:'far' },
+  { gen:'—', name:'龙云从', era:'南宋', place:'江西吉水 → 南雄珠玑巷', branch:'南雄支', note:'珠玑巷支系始祖（异地谱已核）', src:'far' },
+  { gen:'—', name:'龙仕明', era:'明', place:'南雄 → 东莞 → 宝安', branch:'宝安支', note:'宝安龙氏共祖', src:'far' }
+];
+
+/* 审核流程（第 5 条：提 / 核 / 归） */
+var REVIEW_TASKS = [
+  { type:'提', cls:'ic-t', title:'龙小明 提交「壆岗村龙氏」第 18 世补录', meta:'2026-12-16 · 待村负责人核对', status:'待核' },
+  { type:'核', cls:'ic-h', title:'龙锦堂 核对：与「沙井龙氏合族」世系衔接', meta:'2026-12-15 · 已比对 17 世名讳，一致', status:'待归档' },
+  { type:'提', cls:'ic-t', title:'龙兆祥 提交「珠玑巷龙氏」与宝安支对接申请', meta:'2026-12-12 · 跨省对接，需省级复核', status:'待核' },
+  { type:'归', cls:'ic-g', title:'龙耀南 归档：广东龙氏总谱 2026 年度增补', meta:'2026-12-10 · 已并入省级索引', status:'已完成' }
+];
+
+/* 各级负责人（第 4 条） */
+var LEADERS = [
+  { lv:'省', name:'龙耀南', area:'广东省', upd:true,  note:'2026-12-14 下发：年底归档口径' },
+  { lv:'市', name:'龙伟成', area:'深圳市', upd:true,  note:'2026-12-15 下发：补录第 17—18 世' },
+  { lv:'区', name:'龙伯谦', area:'宝安区', upd:false, note:'2026-12-08 已回传核对结果' },
+  { lv:'镇', name:'龙海筹', area:'沙井街道', upd:false, note:'2026-12-05 完成三支对谱' },
+  { lv:'村', name:'龙锦堂', area:'壆岗村', upd:true,  note:'2026-12-16 新增 2 条世系待核' }
+];
+
+/* 公告（第 4 条：有更新就展示） */
+var NOTICES = [
+  { lv:'村', text:'壆岗村龙氏新增第 18 世 3 人，待村内核对。', time:'今天 09:12', upd:true },
+  { lv:'镇', text:'沙井街道已关联 9 支龙氏，合族谱进入归档队列。', time:'昨天 18:40', upd:true },
+  { lv:'区', text:'宝安区 2026 年度核对完成，14 支全部回传。', time:'12-08', upd:false },
+  { lv:'市', text:'深圳市龙氏补录窗口开放至 12-31，逾期并入 2027 卷。', time:'12-05', upd:false },
+  { lv:'省', text:'《广东龙氏通谱》2026 卷已发布，含 126 支。', time:'11-20', upd:false }
+];
+
+/* 归档索引（第 9 条） */
+var ARCHIVE = {
+  2027: [
+    { province:'广东省', cities:[
+      { city:'深圳市', districts:[
+        { d:'宝安区', towns:[ { t:'沙井街道', villages:[ {v:'壆岗村', sur:[['龙',412],['陈',238]]} ] } ] },
+        { d:'龙岗区', towns:[ { t:'布吉街道', villages:[ {v:'南岭村', sur:[['张',980]]} ] } ] }
+      ]},
+      { city:'韶关市', districts:[
+        { d:'南雄市', towns:[ { t:'珠玑镇', villages:[ {v:'珠玑巷', sur:[['龙',2300],['黄',1500]]} ] } ] }
+      ]}
+    ]},
+    { province:'河南省', cities:[
+      { city:'新乡市', districts:[
+        { d:'卫辉市', towns:[ { t:'城关镇', villages:[ {v:'龙庄', sur:[['龙',9800],['林',1200]]} ] } ] }
+      ]}
+    ]}
+  ]
+};
+var ARCHIVE_2026 = [
+  { province:'广东省', cities:[
+    { city:'深圳市', districts:[
+      { d:'宝安区', towns:[ { t:'沙井街道', villages:[ {v:'壆岗村', sur:[['龙',386],['陈',221]]} ] } ] }
+    ]}
+  ]}
+];
+
+/* ---------- 2. 状态 ---------- */
+var STORE_KEY = 'zupu_daquan_v1';
+var S = {
+  locId:'bogang',
+  records: [],
+  deleted: {},
+  voided: {},
+  searches: [],
+  year:2027,
+  pinyinLetter:'L',
+  openAcc:{},
+  aboutTab:'basic',
+  objections:[]
+};
+
+function load(){
+  var raw = null;
+  try { raw = localStorage.getItem(STORE_KEY); } catch(e){}
+  if(raw){
+    try{
+      var d = JSON.parse(raw);
+      S.records = d.records || [];
+      S.deleted = d.deleted || {};
+      S.voided = d.voided || {};
+      S.searches = d.searches || [];
+      S.objections = d.objections || [];
+      if(d.locId) S.locId = d.locId;
+    }catch(e){ S.records = []; }
+  }
+}
+function save(){
+  try{
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      records:S.records, deleted:S.deleted, voided:S.voided, searches:S.searches,
+      objections:S.objections, locId:S.locId
+    }));
+  }catch(e){}
+}
+function loc(){ for(var i=0;i<LOC_PRESETS.length;i++){ if(LOC_PRESETS[i].id===S.locId) return LOC_PRESETS[i]; } return LOC_PRESETS[0]; }
+function allRecords(){
+  var list = SEED_RECORDS.concat(S.records);
+  return list.filter(function(r){ return !S.deleted[r.id] && !S.voided[r.id]; });
+}
+function recById(id){
+  var l = allRecords();
+  for(var i=0;i<l.length;i++){ if(l[i].id===id) return l[i]; }
+  return null;
+}
+function qs(name){
+  var h = location.hash || '';
+  var i = h.indexOf('?');
+  if(i<0) return '';
+  var parts = h.slice(i+1).split('&');
+  for(var k=0;k<parts.length;k++){
+    var kv = parts[k].split('=');
+    if(kv[0]===name) return decodeURIComponent(kv[1]||'');
+  }
+  return '';
+}
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* 匹配：与当前定位共享的层级数 */
+function sharedDepth(path){
+  var ul = loc().path, n = 0;
+  for(var i=0;i<path.length;i++){ if(path[i]===ul[i]) n++; else break; }
+  return n;
+}
+/* 某层级族谱要与定位「同处该级」所需共享的层级数 */
+var SCOPE_NEED = { village:5, township:5, town:4, county:3, city:2, province:1 };
+
+function searchRecords(surname){
+  var out = [];
+  var all = allRecords();
+  for(var i=0;i<all.length;i++){
+    var r = all[i];
+    if(r.surname !== surname) continue;
+    var d = sharedDepth(r.path);
+    var need = SCOPE_NEED[r.scope] || 1;
+    out.push({ rec:r, depth:d, near: d >= need });
+  }
+  out.sort(function(a,b){
+    if(a.near !== b.near) return a.near ? -1 : 1;
+    var ra = LV_RANK[a.rec.scope], rb = LV_RANK[b.rec.scope];
+    if(ra !== rb) return ra - rb;
+    return a.rec.gen > b.rec.gen ? -1 : 1;
+  });
+  return out;
+}
+
+/* ---------- 3. 小工具渲染 ---------- */
+/* 稳定哈希（前端演示用；正式版应由服务端/存证链签发） */
+function hash8(str){
+  var h1 = 0x811c9dc5, h2 = 0x1000193;
+  for(var i=0;i<str.length;i++){
+    h1 ^= str.charCodeAt(i); h1 = (h1 * 16777619) >>> 0;
+    h2 = ((h2 << 5) - h2 + str.charCodeAt(i)) >>> 0;
+  }
+  var s = (h1.toString(16) + h2.toString(16)).replace(/^0+/,'');
+  while(s.length < 16) s += 'a';
+  return s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8,12)+'-'+s.slice(12,16);
+}
+/* 地名 → 大致年代（示例口径） */
+var GEO_YEAR = [
+  ['陕西', '东汉·公元 60'],
+  ['京兆', '东汉·公元 60'],
+  ['零陵', '东汉·公元 90'],
+  ['卫辉', '东汉·公元 110'],
+  ['吉水', '南宋·公元 1230'],
+  ['珠玑', '南宋·公元 1275'],
+  ['南雄', '南宋·公元 1275'],
+  ['莆田', '唐·公元 800'],
+  ['邵武', '南宋·公元 1150'],
+  ['上杭', '南宋·公元 1200'],
+  ['东莞', '明·公元 1580'],
+  ['宝安', '明·公元 1600'],
+  ['壆岗', '明·公元 1600'],
+  ['沙井', '明·公元 1600'],
+  ['深圳', '清·公元 1750'],
+  ['广州', '清·公元 1700'],
+  ['广东', '近现代'],
+  ['河南', '东汉·公元 100'],
+  ['江西', '南宋·公元 1230'],
+  ['福建', '南宋·公元 1150'],
+  ['甘肃', '唐·公元 700'],
+  ['山西', '唐·公元 700'],
+  ['江苏', '明·公元 1400'],
+  ['河北', '明·公元 1400'],
+  ['潮州', '清·公元 1680']
+];
+function yearOf(place){
+  for(var i=0;i<GEO_YEAR.length;i++){ if(place.indexOf(GEO_YEAR[i][0]) >= 0) return GEO_YEAR[i][1]; }
+  return '年代待考';
+}
+
+/* 迁徙时空轴（纵向：年代 · 地点 · 迁入关系） */
+function mapSvg(rec){
+  var stops = rec.route;
+  var rows = stops.map(function(p, i){
+    var last = (i === stops.length - 1);
+    var from = (i === 0) ? '始迁地' : '自「'+stops[i-1]+'」迁入';
+    return '<div class="tr-row">'
+      + '<span class="tr-age">'+esc(yearOf(p))+'</span>'
+      + '<span class="tr-dot'+(last?' on':'')+'"></span>'
+      + '<span class="tr-txt"><b>'+esc(p)+'</b><small>'+esc(from)+(last?' · 当前支系所在':'')+'</small></span>'
+      + '</div>';
+  }).join('');
+  return '<div class="tline">'+rows+'</div>'
+    + '<div class="map-legend"><span><i style="background:#a63a2e"></i>当前支系所在</span><span><i style="background:#fffdf8;border:1px solid #c9bca4"></i>迁徙经停</span><span>年代据旧谱所载，仅供对谱参考</span></div>';
+}
+
+/* 溯源快照链：提 → 核 → 归 → 公告 */
+function chainFor(rec){
+  var who = (rec.by||'').replace(/（.*?）/g,'').replace(/\(.*?\)/g,'') || '族内成员';
+  var lv = LV_LABEL[rec.scope] || '谱';
+  var base = rec.updated || '2026-11-01';
+  var idKey = rec.id;
+  var approve = (rec.status === 'pending') ? 'wait' : 'acc';
+  var steps = [
+    { k:'提', who:who, time:base, acc:'acc', note:'提交支系世系与该支迁徙记载，附旧谱影印 / 族老口述。', h:hash8(idKey+'|submit|'+base) },
+    { k:'核', who:(rec.by||'').indexOf('我')>=0 ? '待村负责人核对' : '本级负责人', time:base, acc:approve,
+      note: approve==='acc' ? ('已与上级卷第 '+Math.max(1,Math.min(rec.gen,12))+' 世名讳比对，一致。') : '等待核对：世系衔接、字辈、迁徙节点三项待确认。',
+      h: approve==='acc' ? hash8(idKey+'|verify|'+base) : '待生成' },
+    { k:'归', who:'县区 / 市级归档', time:base, acc:approve,
+      note: approve==='acc' ? ('已并入'+lv+'索引，进入年度卷候选。') : '核对通过后自动归档。',
+      h: approve==='acc' ? hash8(idKey+'|archive|'+base) : '待生成' },
+    { k:'告', who:'本级公告', time:base, acc:approve,
+      note: approve==='acc' ? '已公告到本级名下各村，红点提示下级。' : '归档后逐级公告。',
+      h: approve==='acc' ? hash8(idKey+'|notice|'+base) : '待生成' }
+  ];
+  return steps;
+}
+
+/* 佐证材料矩阵 */
+function evidenceGrid(rec){
+  var ok = (rec.status !== 'pending');
+  var items = [
+    { n:'旧谱影印', t: ok ? '3 张 · 乾隆 / 光绪 / 1998 三修' : '待补充', c: ok?'ev-ok':'ev-no', i:'谱' },
+    { n:'碑记 · 祠堂记', t: ok ? '2 份 · 祠堂重修碑' : '待补充', c: ok?'ev-ok':'ev-no', i:'碑' },
+    { n:'族老口述', t: '2 段录音 · 含南迁口述', c:'ev-ok', i:'述' },
+    { n:'Y 染色体标记', t: rec.dna || '未登记 · 选填，仅作辅助', c: rec.dna ? 'ev-ok':'ev-warn', i:'Y' }
+  ];
+  return '<div class="ev-grid">' + items.map(function(e){
+    return '<div class="ev-item">'
+      + '<span class="ev-ic '+e.c+'">'+e.i+'</span>'
+      + '<span style="min-width:0"><b>'+esc(e.n)+'</b><small>'+esc(e.t)+'</small></span>'
+      + '</div>';
+  }).join('') + '</div>';
+}
+
+/* 溯源快照视图 */
+function viewSnapshot(id){
+  var r = recById(id);
+  if(!r) return '<div class="empty" style="margin-top:40px"><h3>未找到该记录</h3><button class="btn" data-go="#/home">回首页</button></div>';
+  var chain = chainFor(r);
+  var rows = chain.map(function(c, i){
+    return '<div class="ch '+(c.acc==='acc'?'acc':'wait')+'">'
+      + '<div class="ch-dot">'+c.k+'</div>'
+      + '<div class="ch-t"><b>'+c.k+' · '+esc(c.who)+'</b><span>'+esc(c.time)+'</span></div>'
+      + '<div class="ch-d">'+esc(c.note)+'</div>'
+      + '<span class="hash">'+esc(c.h)+'</span>'
+      + '</div>';
+  }).join('');
+
+  return '<div style="padding-top:6px">'
+    + pageHead('溯源链', '#/tree/'+r.id)
+    + '<div class="crumb">'+esc(r.title)+' · 每一步留痕，撤销不抹除</div>'
+    + '<div class="card">'
+    +   '<div class="rec-meta" style="margin-top:0">本记录自提交起，每次核对、归档、公告都落一条摘要；删除改为<b>标记作废</b>，历史链与佐证材料仍可追溯。</div>'
+    + '</div>'
+    + '<div class="sec"><div class="sec-h"><h2>流转链路</h2><span class="more">提 → 核 → 归 → 告</span></div>'
+    +   '<div class="card"><div class="chain">'+rows+'</div></div>'
+    + '</div>'
+    + '<div class="sec"><div class="sec-h"><h2>佐证材料</h2></div>'
+    +   '<div class="card">'+evidenceGrid(r)+'</div>'
+    + '</div>'
+    + '<div class="tip" style="margin-top:14px">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+    +   '<span>摘要为前端演示值；正式版由服务端签发并链上存证，任何改动都会使摘要变化，可作为争议核验依据。</span>'
+    + '</div>'
+    + '</div>';
+}
+
+/* 异议 / 复核申请浮层 */
+function openObjection(){
+  var mask = document.getElementById('mask');
+  var sheet = document.getElementById('sheet');
+  var opts = ['世系对接存疑','佐证材料不足','负责人审核异议','迁徙记载冲突','作废 / 删除争议'];
+  sheet.innerHTML = '<h3>提交异议 · 申请复核</h3>'
+    + '<p>按公约第十五条：村 → 乡镇县 → 省市 三级复核，全程留痕。</p>'
+    + '<div class="field"><label>涉及分支 / 先祖<i>*</i></label>'
+    +   '<input id="obTarget" placeholder="如：壆岗村龙氏 第 18 世"></div>'
+    + '<div class="field"><label>异议类型</label>'
+    +   '<select id="obType">'+opts.map(function(o){ return '<option>'+o+'</option>'; }).join('')+'</select></div>'
+    + '<div class="field"><label>详细说明<i>*</i></label>'
+    +   '<textarea id="obText" placeholder="写明不同记载、依据，以及希望哪一级复核"></textarea></div>'
+    + '<div class="field"><label>复审层级</label><div class="lv-pick" id="obLv">'
+    +   '<button type="button" class="on" data-oblv="村">村</button>'
+    +   '<button type="button" data-oblv="乡镇县">乡镇县</button>'
+    +   '<button type="button" data-oblv="省市">省市</button></div></div>'
+    + '<div class="upload" id="obUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>'
+    +   '<span><b>上传依据材料（可选）</b><small>旧谱、碑记照片等，最多 4 张</small></span></div>'
+    + '<input type="file" id="obFile" accept="image/*" multiple class="hide">'
+    + '<div class="thumbs" id="obThumbs"></div>'
+    + '<div class="submit-row"><button class="btn" data-sheet-close="1">取消</button>'
+    +   '<button class="btn btn-p" id="obSubmit">提交</button></div>';
+
+  mask.classList.add('on');
+
+  document.getElementById('obLv').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-oblv]');
+    if(!b) return;
+    var all = this.querySelectorAll('button');
+    for(var i=0;i<all.length;i++) all[i].classList.remove('on');
+    b.classList.add('on');
+  });
+  document.getElementById('obUp').addEventListener('click', function(){
+    document.getElementById('obFile').click();
+  });
+  document.getElementById('obFile').addEventListener('change', function(e){
+    var files = Array.prototype.slice.call(e.target.files || []).slice(0,4);
+    var box = document.getElementById('obThumbs');
+    box.innerHTML = '';
+    files.forEach(function(f){
+      var fr = new FileReader();
+      fr.onload = function(ev){
+        var d = document.createElement('div');
+        d.className = 'thumb';
+        d.innerHTML = '<img src="'+ev.target.result+'" alt=""><span>已附</span>';
+        box.appendChild(d);
+      };
+      fr.readAsDataURL(f);
+    });
+  });
+  document.getElementById('obSubmit').addEventListener('click', function(){
+    var target = (document.getElementById('obTarget').value || '').trim();
+    var text = (document.getElementById('obText').value || '').trim();
+    if(!target){ toast('请填写涉及分支或先祖'); return; }
+    if(!text){ toast('请填写异议说明'); return; }
+    var lvBtn = document.querySelector('#obLv button.on');
+    var now = new Date();
+    var ds = now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+    S.objections.unshift({
+      id:'ob-'+Date.now(),
+      target: target,
+      type: document.getElementById('obType').value,
+      text: text,
+      lv: lvBtn ? lvBtn.getAttribute('data-oblv') : '村',
+      files: document.getElementById('obFile').files.length,
+      status:'待复核',
+      date: ds
+    });
+    save();
+    var lv = S.objections[0].lv;
+    mask.classList.remove('on');
+    toast('异议已提交，进入「'+lv+'」级复核，处理结果将公告');
+  });
+}
+
+/* 佐证补充浮层 */
+function openEvidence(recId, mode){
+  var mask = document.getElementById('mask');
+  var sheet = document.getElementById('sheet');
+  var rec = recById(recId);
+  var isReq = (mode === 'request');
+  sheet.innerHTML = '<h3>'+(isReq ? '申请关联并提交佐证' : '补充佐证材料')+'</h3>'
+    + '<p>'+(isReq ? '与「'+esc(rec?rec.title:'该谱')+'」对接，需旧谱、碑记或基因标记支撑，核对人据此判断。'
+                  : '旧谱、碑记、族老口述与基因标记，一并提交给核对人。')+'</p>'
+    + '<div class="upload" id="upBox">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>'
+    +   '<span><b>上传旧谱 / 墓碑照片</b><small>支持多张，自动识别谱名、世次、迁出地</small></span>'
+    + '</div>'
+    + '<input type="file" id="evFile" accept="image/*" multiple class="hide">'
+    + '<div class="thumbs" id="thumbs"></div>'
+    + '<div class="field" style="margin-top:12px"><label>Y 染色体单倍群（选填）</label>'
+    +   '<input id="evDna" placeholder="如：O-F8、O-M119，仅用于同支比对"></div>'
+    + '<div class="field"><label>'+(isReq?'对接依据 · 口述':'口述 / 补充说明')+'</label>'
+    +   '<textarea id="evNote" placeholder="如：曾祖口述，清光绪年间由东莞大汾迁壆岗；旧谱载十三世迁出"></textarea></div>'
+    + '<div class="submit-row"><button class="btn" data-sheet-close="1">取消</button>'
+    +   '<button class="btn btn-p" id="evSubmit">'+(isReq?'提交关联申请':'提交佐证')+'</button></div>';
+
+  mask.classList.add('on');
+
+  document.getElementById('upBox').addEventListener('click', function(){ document.getElementById('evFile').click(); });
+  document.getElementById('evFile').addEventListener('change', function(e){
+    var files = Array.prototype.slice.call(e.target.files || []).slice(0, 4);
+    var box = document.getElementById('thumbs');
+    box.innerHTML = '';
+    files.forEach(function(f){
+      var fr = new FileReader();
+      fr.onload = function(ev){
+        var d = document.createElement('div');
+        d.className = 'thumb';
+        d.innerHTML = '<img src="'+ev.target.result+'" alt=""><span>待识别</span>';
+        box.appendChild(d);
+      };
+      fr.readAsDataURL(f);
+    });
+  });
+  document.getElementById('evSubmit').addEventListener('click', function(){
+    var dna = (document.getElementById('evDna').value || '').trim();
+    var note = (document.getElementById('evNote').value || '').trim();
+    var r = recById(recId);
+    if(r && dna && !r.dna) r.dna = dna + ' · 1 人已测';
+    mask.classList.remove('on');
+    toast(isReq ? ('关联申请已提交，附佐证 '+((dna?'基因标记 '+dna:'')||'材料')+'，待核对人比对')
+                : (dna ? ('佐证已提交，基因标记 '+dna+' 将参与同支比对') : '佐证已提交，等待核对人比对'));
+  });
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+}
+function statusBadge(st){
+  if(st==='verified') return '<span class="badge b-ok">已核验</span>';
+  if(st==='pending') return '<span class="badge b-wait">待核验</span>';
+  if(st==='mine') return '<span class="badge b-hit">我添加</span>';
+  return '<span class="badge b-wait">共建中</span>';
+}
+function lvChip(scope, near){
+  var n = LV_RANK[scope] || 6;
+  var cls = near ? ('lv lv-'+Math.min(n,6)) : ('lv lv-6');
+  return '<span class="'+cls+'">'+(LV_LABEL[scope]||'谱').charAt(0)+'</span>';
+}
+function pathLine(path){
+  var s = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/></svg>';
+  return '<div class="rec-path">'+s+'<span>'+path.join(' · ')+'</span></div>';
+}
+function pageHead(title, backHash){
+  return '<div class="page-h">'
+    + '<button class="back" data-go="'+(backHash||'#/home')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>'
+    + '<h1>'+esc(title)+'</h1></div>';
+}
+
+/* ---------- 4. 视图：首页 ---------- */
+function viewHome(){
+  var hot = ['龙','陈','黄','李','张','林','梁','吴'];
+  var chips = hot.map(function(s){ return '<button class="hot-chip" data-search="'+s+'">'+s+'氏</button>'; }).join('');
+  var lc = loc();
+  return '<section class="home">'
+    + '<div class="home-logo">'
+    +   '<div class="home-seal">族</div>'
+    +   '<h1 class="home-title">族谱大全</h1>'
+    +   '<div class="home-sub">中华姓氏源流 · 全民共建</div>'
+    + '</div>'
+    + '<form class="searchbox" id="searchForm" autocomplete="off">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+    +   '<input id="surnameInput" placeholder="输入姓氏，如：龙" maxlength="6" aria-label="输入姓氏">'
+    +   '<button class="btn-go" type="submit">查谱</button>'
+    + '</form>'
+    + '<div class="loc-row">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+    +   '<span>当前定位：'+esc(lc.addr)+'</span>'
+    +   '<button class="btn btn-s" data-sheet="loc" style="margin-left:2px">切换</button>'
+    + '</div>'
+    + '<div class="hot">'+chips+'</div>'
+    + '<div class="stats">'
+    +   '<div class="stat"><b>412</b><span>本村收录人数</span></div>'
+    +   '<div class="stat"><b>68</b><span>可溯源世代</span></div>'
+    +   '<div class="stat"><b>31</b><span>已建省市卷</span></div>'
+    + '</div>'
+    + '<div class="foot-note">按定位就近匹配：村 → 乡 → 镇 → 县 → 市 → 省<br>族谱由所有人共建，只可删改自己添加的内容<br>'
+    +   '<button class="btn btn-s" data-go="#/about" style="margin-top:9px">共建规则 · 负责人公约</button></div>'
+    + '</section>';
+}
+
+/* ---------- 5. 视图：搜索结果 ---------- */
+function viewResult(surname){
+  if(!surname) surname = '龙';
+  var raw = searchRecords(surname);
+  var near = raw.filter(function(x){ return x.near; });
+  var far  = raw.filter(function(x){ return !x.near; });
+
+  if(!raw.length){
+    return '<div style="padding-top:6px">'
+      + pageHead(surname+'氏族谱', '#/home')
+      + '<div class="crumb">定位：'+esc(loc().addr)+'</div>'
+      + '<div class="empty">'
+      +   '<div class="e-i">谱</div>'
+      +   '<h3>「'+esc(surname)+'」氏在本区域尚未收录</h3>'
+      +   '<p>从最近的「'+esc(loc().path[loc().path.length-1])+'」开始建谱，<br>再由上而下逐级关联到乡、镇、县、市、省。</p>'
+      +   '<button class="btn btn-p" data-add="'+esc(surname)+'">我来添加这部族谱</button>'
+      + '</div>'
+      + '<div class="tip" style="margin-top:16px">'
+      +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+      +   '<span>添加后进入「核」流程，由本村负责人核对，再逐级<b>归档</b>到上级卷。</span>'
+      + '</div>'
+      + '</div>';
+  }
+
+  /* 命中提示 */
+  var villageHit = near.filter(function(x){ return x.rec.scope==='village'; });
+  var banner = '';
+  if(villageHit.length){
+    banner = '<div class="card" style="border-color:#dfcfc4;background:linear-gradient(180deg,#fffaf4,#fbf2ea)">'
+      + '<div style="display:flex;gap:10px;align-items:flex-start">'
+      +   '<span class="badge b-hit" style="margin-top:2px">最近命中</span>'
+      +   '<div style="flex:1;min-width:0">'
+      +     '<b style="font-family:var(--serif);font-size:15px">'+esc(villageHit[0].rec.title)+'</b>'
+      +     '<div class="rec-meta">已是本村（最小层级）的族谱，可直接核对世系，<br>确认无误后<b>接着往上添加</b>乡、镇、县、市、省各级关联。</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="rec-acts">'
+      +   '<button class="btn btn-p" data-tree="'+villageHit[0].rec.id+'">核对世系</button>'
+      +   '<button class="btn" data-add="'+esc(surname)+'">新增旁支 / 补录</button>'
+      + '</div></div>';
+  } else {
+    var top = near[0];
+    banner = '<div class="card" style="border-color:#dfcfc4;background:linear-gradient(180deg,#fffaf4,#fbf2ea)">'
+      + '<div style="display:flex;gap:10px;align-items:flex-start">'
+      +   '<span class="badge b-wait" style="margin-top:2px">次近命中</span>'
+      +   '<div style="flex:1;min-width:0">'
+      +     '<b style="font-family:var(--serif);font-size:15px">'+esc(top.rec.title)+'</b>'
+      +     '<div class="rec-meta">本村暂无族谱，已就近命中「'+esc(LV_NAME[top.rec.scope])+'」。<br>可在该谱下继续向下拆分到本村。</div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="rec-acts">'
+      +   '<button class="btn btn-p" data-tree="'+top.rec.id+'">查看世系</button>'
+      +   '<button class="btn btn-g" data-add="'+esc(surname)+'">在本村添加下延支谱</button>'
+      + '</div></div>';
+  }
+
+  function cardHtml(x, isFar){
+    var r = x.rec;
+    var tag = isFar ? '<span class="badge b-far">跨地分支</span>'
+                    : '<span class="badge b-hit">'+LV_TIP[r.scope]+'</span>';
+    var acts = isFar
+      ? '<button class="btn btn-s" data-tree="'+r.id+'">翻看核对</button>'
+        +'<button class="btn btn-s btn-g" data-request="'+r.id+'">申请对接</button>'
+      : '<button class="btn btn-s btn-p" data-tree="'+r.id+'">查看世系</button>'
+        +'<button class="btn btn-s" data-request="'+r.id+'">核对并入</button>';
+    return '<div class="card"><div class="rec">'
+      + lvChip(r.scope, !isFar)
+      + '<div class="rec-main">'
+      +   '<div class="rec-t"><b>'+esc(r.title)+'</b>'+tag+statusBadge(r.status==='pending'?'pending':(r.by && r.by.indexOf('我')===0?'mine':'verified'))+'</div>'
+      +   pathLine(r.path)
+      +   '<div class="rec-meta">'
+      +     '堂号 <b>'+esc(r.hall)+'</b> · 始迁祖 '+esc(r.founder)+'<br>'
+      +     '传 <b>'+r.gen+'</b> 世 · 收录 <b>'+r.members+'</b> 人 · 分支 '+r.branches+' 支<br>'
+      +     '<em>'+esc(r.by)+' · 更新 '+r.updated+'</em>'
+      +   '</div>'
+      +   '<div class="rec-acts">'+acts+'</div>'
+      + '</div></div></div>';
+  }
+
+  var nearHtml = near.map(function(x){ return cardHtml(x,false); }).join('');
+  var farHtml = far.length ? far.map(function(x){ return cardHtml(x,true); }).join('') : '';
+
+  return '<div style="padding-top:6px">'
+    + pageHead(surname+'氏族谱', '#/home')
+    + '<div class="crumb">定位：'+esc(loc().addr)+' · 命中 '+raw.length+' 部</div>'
+    + banner
+    + '<div class="sec"><div class="sec-h"><h2>就近分支</h2><span class="more">村 → 乡 → 镇 → 县 → 市 → 省</span></div>'
+    + nearHtml
+    + '</div>'
+    + (farHtml ? '<div class="sec"><div class="sec-h"><h2>异地同姓分支</h2><span class="more">可跨地对谱</span></div>' + farHtml + '</div>' : '')
+    + '<div class="tip" style="margin-top:18px">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+    +   '<span>核对一致即可点「核对并入」发起关联，进入 <b>提 → 核 → 归</b> 流程；异地分支需省级负责人复核。</span>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ---------- 6. 视图：世系详情 ---------- */
+function viewTree(id){
+  var r = recById(id);
+  if(!r) return '<div class="empty" style="margin-top:40px"><h3>未找到该族谱</h3><button class="btn" data-go="#/home">回首页</button></div>';
+
+  var isBogang = (r.id==='r-bogang');
+  var local = isBogang ? LINEAGE_BOGANG : LINEAGE_BOGANG.map(function(g){
+    return { gen:g.gen, name:g.name, era:g.era, place:g.place, branch:g.branch, note:g.note, src:g.src };
+  });
+
+  function genRow(g){
+    var cls = g.src==='far' ? 'gen src-far' : (g.src==='me' ? 'gen src-local' : 'gen');
+    var tag = g.src==='far' ? '<span class="gen-tag">异地谱 · 已核</span>'
+            : (g.src==='me' ? '<span class="gen-tag">本机用户</span>' : '');
+    return '<div class="'+cls+'">'
+      + '<div class="gen-no">'+g.gen+'</div>'
+      + '<div class="gen-body">'
+      +   '<span class="gen-name">'+esc(g.name)+'</span>'+tag
+      +   '<span class="gen-meta">'+esc(g.era)+' · '+esc(g.place)+' · '+esc(g.branch)+'</span>'
+      +   (g.note && g.note!=='—' ? '<span class="gen-note">'+esc(g.note)+'</span>' : '')
+      + '</div></div>';
+  }
+
+  var farRows = LINEAGE_FAR.map(genRow).join('');
+  var firstThree = local.slice(0,3).map(genRow).join('');
+  var restRows = local.slice(3).map(genRow).join('');
+
+  var routeHtml = r.route.map(function(p,i){
+    var cur = (i===r.route.length-1) ? 'node cur' : 'node';
+    return '<span class="rseg"><span class="'+cur+'">'+esc(p)+'</span>'
+      + (i<r.route.length-1 ? '<span class="ar">›</span>' : '')+'</span>';
+  }).join('');
+
+  return '<div style="padding-top:6px">'
+    + pageHead('世系图谱', '#/result?s='+encodeURIComponent(r.surname))
+    + '<div class="hero">'
+    +   '<div class="hero-top">'
+    +     lvChip(r.scope,true)
+    +     '<div class="hero-t"><b>'+esc(r.title)+'</b><span>'+esc(r.hall)+' · '+esc(r.path[r.path.length-1])+'</span></div>'
+    +   '</div>'
+    +   '<div class="hero-grid">'
+    +     '<div><b>'+r.gen+'</b><span>已传世代</span></div>'
+    +     '<div><b>'+r.members+'</b><span>收录人数</span></div>'
+    +     '<div><b>'+r.branches+'</b><span>分支数</span></div>'
+    +   '</div>'
+    +   '<div class="route">'+routeHtml+'</div>'
+    + '</div>'
+
+    + '<div class="sec"><div class="sec-h"><h2>迁徙时空图</h2><span class="more">地点 · 年代</span></div>'
+    +   '<div class="card" style="padding:10px 6px 4px">'+mapSvg(r)+'</div>'
+    + '</div>'
+
+    + '<div class="sec"><div class="sec-h"><h2>源流简述</h2></div>'
+    +   '<div class="card" style="font-size:12.5px;color:var(--ink2);line-height:1.85">'+esc(r.intro)+'</div>'
+    + '</div>'
+
+    + '<div class="sec"><div class="sec-h"><h2>佐证材料</h2><span class="more">支撑联谱判断</span></div>'
+    +   '<div class="card">'+evidenceGrid(r)+
+        '<div class="rec-acts" style="margin-top:11px">'
+    +       '<button class="btn btn-s btn-g" data-evidence="'+r.id+'">补充佐证 / 基因标记</button>'
+    +       '<button class="btn btn-s" data-snap="'+r.id+'">查看溯源链</button>'
+    +     '</div>'
+    +   '</div>'
+    + '</div>'
+
+    + '<div class="sec">'
+    +   '<div class="sec-h"><h2>远祖接续（异地谱）</h2><span class="more">向上溯源</span></div>'
+    +   '<div class="gen-wrap">'+farRows+'</div>'
+    + '</div>'
+
+    + '<div class="sec">'
+    +   '<div class="sec-h"><h2>本支世系</h2><span class="more">第 1 — '+r.gen+' 世</span></div>'
+    +   '<div class="gen-wrap">'
+    +     firstThree
+    +     '<div id="midGen" class="hide">'+restRows+'</div>'
+    +     '<button class="gen-more" id="btnMid" data-mid="1">展开中间 '+(local.length-3)+' 世 ↓</button>'
+    +   '</div>'
+    + '</div>'
+
+    + '<div class="sec"><div class="sec-h"><h2>继续完善</h2></div>'
+    +   '<div class="card">'
+    +     '<div class="rec-meta" style="margin-top:0">本谱为全民共建。你可补录自己一支，或向上申请与上级卷关联；<br>他人添加的内容不可删除，仅本人可撤回自己提交的记录。</div>'
+    +     '<div class="rec-acts">'
+    +       '<button class="btn btn-p" data-add="'+esc(r.surname)+'">补录我这一支</button>'
+    +       '<button class="btn btn-g" data-request="'+r.id+'">申请上级关联</button>'
+    +       '<button class="btn" data-go="#/review">查看审核进度</button>'
+    +     '</div>'
+    +   '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ---------- 7. 视图：添加族谱 ---------- */
+function viewAdd(surname){
+  surname = surname || '龙';
+  var lc = loc();
+  var levels = ['village','township','town','county','city','province'];
+  var byDepth = ['province','city','county','town','village'];
+  var defaultScope = byDepth[Math.min(lc.path.length,5)-1] || 'village';
+  var pick = levels.map(function(k){
+    var enabled = LV_RANK[k] >= LV_RANK[defaultScope];
+    return '<button type="button" class="lv-pick-b'+(k===defaultScope?' on':'')+'" data-lv="'+k+'"'+(enabled?'':' disabled')+'>'+LV_NAME[k]+'</button>';
+  }).join('');
+
+  return '<div style="padding-top:6px">'
+    + pageHead('添加族谱', '#/home')
+    + '<div class="crumb">默认按就近层级添加：'+esc(lc.addr)+'</div>'
+    + '<div class="form">'
+    +   '<div class="field"><label>姓氏<i>*</i></label><input id="fSur" value="'+esc(surname)+'" maxlength="4"></div>'
+    +   '<div class="field"><label>支系名称<i>*</i></label><input id="fTitle" placeholder="如：壆岗村'+esc(surname)+'氏"></div>'
+    +   '<div class="field"><label>堂号</label><input id="fHall" placeholder="如：敦本堂"></div>'
+    +   '<div class="field"><label>所属层级</label><div class="lv-pick" id="lvPick">'+pick+'</div>'
+    +     '<div class="hint">按「村 → 乡 → 镇 → 县 → 市 → 省」优先级，只能选当前定位同级或更高层级。</div></div>'
+    +   '<div class="field-row">'
+    +     '<div class="field"><label>始迁祖名讳</label><input id="fFounder" placeholder="如：龙近贤"></div>'
+    +     '<div class="field"><label>传至第几世</label><input id="fGen" type="number" min="1" value="18"></div>'
+    +   '</div>'
+    +   '<div class="field"><label>迁徙来源</label><input id="fRoute" placeholder="如：河南卫辉 → 南雄珠玑巷 → 宝安"></div>'
+    +   '<div class="field"><label>字辈 / 谱序摘录</label><textarea id="fIntro" placeholder="可摘录字辈诗、祠堂记、旧谱序言等"></textarea></div>'
+    +   '<div class="tip">'
+    +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+    +     '<span>提交后进入 <b>提 → 核 → 归</b>：村负责人核对世系 → 逐级归档到县、市、省卷 → 公告本级负责人。</span>'
+    +   '</div>'
+    +   '<div class="submit-row">'
+    +     '<button class="btn" data-go="#/home">取消</button>'
+    +     '<button class="btn btn-p" id="btnSubmitAdd">提交审核</button>'
+    +   '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ---------- 8. 视图：审核中心 ---------- */
+function viewReview(){
+  var flow = '<div class="flow">'
+    + '<div class="flow-step done"><div class="ring">提</div><b>提交</b><span>族内任何人</span></div>'
+    + '<div class="flow-step done"><div class="ring">核</div><b>核对</b><span>村 / 镇负责人</span></div>'
+    + '<div class="flow-step now"><div class="ring">归</div><b>归档</b><span>县 / 市 / 省</span></div>'
+    + '<div class="flow-step"><div class="ring">告</div><b>公告</b><span>逐级下发</span></div>'
+    + '</div>';
+
+  var cyc = '<div class="cycle">'
+    + '<span class="cy">上级下发负责人</span><span class="ar" style="color:#c3b79f">→</span>'
+    + '<span class="cy">本级提交补录</span><span class="ar" style="color:#c3b79f">→</span>'
+    + '<span class="cy">核对世系</span><span class="ar" style="color:#c3b79f">→</span>'
+    + '<span class="cy acc">归档入卷</span><span class="ar" style="color:#c3b79f">→</span>'
+    + '<span class="cy acc">发布公告</span><span class="ar" style="color:#c3b79f">↺</span>'
+    + '</div>';
+
+  var tasks = REVIEW_TASKS.map(function(t){
+    var stBadge = t.status==='已完成' ? '<span class="badge b-ok">已完成</span>'
+                : (t.status==='待归档' ? '<span class="badge b-wait">待归档</span>' : '<span class="badge b-hit">待核</span>');
+    return '<div class="task">'
+      + '<div class="task-ic '+t.cls+'">'+t.type+'</div>'
+      + '<div class="task-b"><p>'+esc(t.title)+'</p><small>'+esc(t.meta)+'</small></div>'
+      + stBadge
+      + '</div>';
+  }).join('');
+
+  return '<div style="padding-top:6px">'
+    + pageHead('审核与归档', '#/home')
+    + '<div class="crumb">提（提交）· 核（核对）· 归（归档），循环往复直到闭环</div>'
+    + '<div class="card">'+flow+'</div>'
+    + '<div class="sec"><div class="sec-h"><h2>共建循环</h2></div><div class="card">'+cyc
+    +   '<div class="rec-meta" style="margin-top:10px">每一次「提」都需经「核」与「归」，归档后由本级负责人公告；公告再做下一轮下发，逐级收敛。</div>'
+    + '</div></div>'
+    + '<div class="sec"><div class="sec-h"><h2>最近流转</h2><span class="more">'+REVIEW_TASKS.length+' 条</span></div>'
+    +   '<div class="card" style="padding:4px 14px">'+tasks+'</div>'
+    + '</div>'
+    + '<div class="sec"><div class="sec-h"><h2>我要发起</h2></div>'
+    +   '<div class="card"><div class="rec-acts" style="margin-top:0">'
+    +     '<button class="btn btn-p" data-add="龙">提交补录</button>'
+    +     '<button class="btn btn-g" data-request="r-shajing">申请同姓分支关联</button>'
+    +   '</div></div>'
+    + '</div>'
+    + '<div class="sec"><div class="sec-h"><h2>本级负责人</h2><span class="more">不定期下发</span></div>'
+    +   '<div class="card"><div class="tree-v">'+leaderRows()+'</div></div>'
+    + '</div>'
+    + '</div>';
+}
+
+/* 负责人竖排（省 → 村） */
+function leaderRows(){
+  return LEADERS.map(function(l){
+    var cur = (l.lv==='村') ? ' cur' : '';
+    return '<div class="tv-row">'
+      + '<div class="tv-dot'+cur+'">'+l.lv+'</div>'
+      + '<div class="tv-txt"><b>'+esc(l.name)+'</b><span>'+esc(l.area)+' · '+esc(l.note)+'</span></div>'
+      + (l.upd ? '<span class="upd-dot"></span>' : '')
+      + '</div>';
+  }).join('');
+}
+
+/* ---------- 9. 视图：公告 / 负责人 ---------- */
+function viewNotice(){
+  var tree = leaderRows();
+
+  var notices = NOTICES.map(function(n){
+    return '<div class="notice">'
+      + '<span class="n-lv">'+n.lv+'级</span>'
+      + '<div class="n-b"><p>'+esc(n.text)+'</p><small>'+esc(n.time)+'</small></div>'
+      + (n.upd ? '<span class="upd-dot"></span>' : '')
+      + '</div>';
+  }).join('');
+
+  return '<div style="padding-top:6px">'
+    + pageHead('负责人与公告', '#/home')
+    + '<div class="crumb">省 → 市 → 县 → 镇 → 乡 → 村，逐级下发并公告更新</div>'
+    + '<div class="sec" style="margin-top:4px"><div class="sec-h"><h2>各级负责人（龙氏 · 广东）</h2></div>'
+    +   '<div class="card"><div class="tree-v">'+tree+'</div></div>'
+    + '</div>'
+    + '<div class="sec"><div class="sec-h"><h2>本级公告</h2><span class="more">红点为有更新</span></div>'
+    +   '<div class="card" style="padding:4px 14px">'+notices+'</div>'
+    + '</div>'
+    + '<div class="tip" style="margin-top:16px">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+    +   '<span>负责人由上级不定期下发，负责本级「核」与「归」，并将结果公告到本级名下各村。</span>'
+    + '</div>'
+    + '</div>';
+}
+
+/* 年度卷版本锁 */
+function lockBar(year){
+  var lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  if(year === 2026){
+    return '<div class="lockbar">'+lock+'<span><b>2026 卷已封版</b> · 摘要 '+hash8('zupu-2026').slice(0,13)+'，只读；后续修订进入 2027 卷</span></div>';
+  }
+  if(year === 2027){
+    return '<div class="lockbar" style="background:#fbf4e6;border-color:#eadfc2;color:#8b6b23">'+lock
+      + '<span><b>2027 卷编制中</b> · 12-31 24:00 自动封版锁定，之后不再接受改动</span></div>';
+  }
+  return '';
+}
+
+/* ---------- 10. 视图：全国族谱大全（年度归档） ---------- */
+function viewArchive(){
+  var years = [
+    { y:2028, st:'编制中' },
+    { y:2027, st:'2026-12-31 归档' },
+    { y:2026, st:'已发布' }
+  ];
+  var tabs = years.map(function(v){
+    var on = (v.y===S.year) ? ' on' : '';
+    return '<button class="yt'+on+'" data-year="'+v.y+'">'+v.y+'<small>'+v.st+'</small></button>';
+  }).join('');
+
+  var data = (S.year===2027) ? ARCHIVE[2027] : ARCHIVE_2026;
+  if(S.year===2028){
+    return '<div style="padding-top:6px">'
+      + pageHead('全国族谱大全', '#/home')
+      + '<div class="crumb">按「省 → 市 → 县 → 镇 → 乡 → 村」一级索引，姓氏拼音为二级索引</div>'
+      + '<div class="year-tabs">'+tabs+'</div>'
+      + '<div class="empty"><div class="e-i">二〇二八</div><h3>2028 卷编制中</h3>'
+      +   '<p>每年 12 月 31 日自动归档当年全部族谱，<br>次年 1 月 1 日发布《全国族谱大全 2028》。</p>'
+      +   '<button class="btn" data-year="2027">查看 2027 卷</button></div>'
+      + '</div>';
+  }
+
+  var accHtml = data.map(function(p, pi){
+    var key1 = 'p'+pi;
+    var cities = p.cities.map(function(c, ci){
+      var key2 = key1+'c'+ci;
+      var dists = c.districts.map(function(d){
+        var towns = d.towns.map(function(t){
+          var villages = t.villages.map(function(v){
+            var surs = v.sur.map(function(s){ return '<span class="sur">'+s[0]+'<em>'+s[1]+'</em></span>'; }).join('');
+            return '<div style="padding:5px 0 2px"><span style="font-size:12.5px;color:var(--ink)">'+esc(v.v)+'</span>'
+              + '<div class="sur-chips">'+surs+'</div></div>';
+          }).join('');
+          return '<div class="acc-l2" style="color:var(--ink)">'+esc(t.t)+'<span class="cnt">'+t.villages.length+' 村</span></div>'
+            + '<div style="padding-left:9px">'+villages+'</div>';
+        }).join('');
+        return '<div class="acc-l2">'+esc(d.d)+'</div><div style="padding-left:9px">'+towns+'</div>';
+      }).join('');
+      return '<button class="acc-l2" data-acc="'+key2+'"><b style="font-weight:500">'+esc(c.city)+'</b>'
+        + '<span class="cnt">'+c.districts.length+' 县区</span></button>'
+        + '<div class="sub-acc'+(S.openAcc[key2]?'':' hide')+'" id="'+key2+'">'+dists+'</div>';
+    }).join('');
+    var open = S.openAcc[key1] ? ' open' : '';
+    return '<div class="acc'+open+'">'
+      + '<button class="acc-h" data-acc="'+key1+'"><b>'+esc(p.province)+'</b>'
+      +   '<span class="cnt">'+p.cities.length+' 市</span>'
+      +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>'
+      + '<div class="acc-b" id="'+key1+'">'+cities+'</div>'
+      + '</div>';
+  }).join('');
+
+  /* 二级索引：拼音 */
+  var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  var avail = { C:['陈'], H:['黄'], L:['李','林','梁','龙','刘'], W:['王','吴'], Z:['张'] };
+  var pyHtml = letters.map(function(L){
+    var has = avail[L];
+    var on = (L===S.pinyinLetter && has) ? ' on' : '';
+    var off = has ? '' : ' off';
+    return '<button class="'+('pinyin-b'+on+off)+'" data-py="'+L+'">'+L+'</button>';
+  }).join('');
+  var pyList = (avail[S.pinyinLetter]||[]).map(function(s){ return '<span class="sur">'+s+'<em>氏</em></span>'; }).join('');
+
+  return '<div style="padding-top:6px">'
+    + pageHead('全国族谱大全', '#/home')
+    + '<div class="crumb">每年 12 月 31 日自动归档，次年初发布年度卷</div>'
+    + '<div class="year-tabs">'+tabs+'</div>'
+    + lockBar(S.year)
+
+    + '<div class="sec" style="margin-top:2px"><div class="sec-h"><h2>一级索引 · 行政区划</h2><span class="more">省 → 村</span></div>'
+    + accHtml
+    + '</div>'
+
+    + '<div class="sec"><div class="sec-h"><h2>二级索引 · 姓氏拼音</h2><span class="more">A — Z</span></div>'
+    +   '<div class="card">'
+    +     '<div class="pinyin">'+pyHtml+'</div>'
+    +     '<div style="display:flex;gap:6px;flex-wrap:wrap">'+(pyList || '<span style="font-size:12.5px;color:var(--ink3)">该字母暂无收录姓氏</span>')+'</div>'
+    +   '</div>'
+    + '</div>'
+
+    + '<div class="tip" style="margin-top:16px">'
+    +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+    +   '<span>归档按「省市区镇乡村」一级索引、姓氏拼音二级索引生成；<b>《全国族谱大全 2027》</b>将于 2026-12-31 自动成卷。</span>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ---------- 11. 视图：共建规则 / 负责人公约 ---------- */
+var CONV = [
+  { ch:'第一章　总则', arts:[
+    { n:'第一条　目的', p:'为规范村、乡、镇、县、市、省各级族谱负责人的履职行为，保障全员共建、资料真实、审核公开、世系可溯，避免乱接祖先、擅改他人记录与审核独断，特制定本公约。' },
+    { n:'第二条　定位', p:'各级负责人是谱务的服务者、核对者与组织者，<b>不是血缘的最终裁定者</b>。负责人依据旧谱、碑记、迁徙记载、族老口述等佐证材料开展工作；资料不足时只能标注「待考证」，不得强行认定血缘关系。' },
+    { n:'第三条　适用范围', p:'适用于各级主负责人、副负责人、姓氏联络员、审核员、归档员，以及参与提交、核对、归档、公告的全体人员。' }
+  ]},
+  { ch:'第二章　组织设置', arts:[
+    { n:'第四条　管理单元', p:'实行「地域 ＋ 姓氏」双线管理：地域为村 → 乡 → 镇 → 县 → 市 → 省；姓氏按龙氏、李氏等分线设置联络员，<b>不得由一名负责人笼统管理本地全部姓氏</b>。' },
+    { n:'第五条　岗位配置', p:'每级原则上设主负责人 1 名、副负责人 1～2 名、姓氏联络员若干、审核员若干、归档员 1 名。小范围可兼任，但<b>提交、审核、归档原则上不得由同一人完成</b>。' },
+    { n:'第六条　职责分工', list:[
+      '<b>村</b>　收集旧谱、碑记、牌位照片与口述资料；核对本村世系；发起跨村对接',
+      '<b>乡</b>　汇总各村分支；核对始迁祖、字辈与迁徙记载；组织跨村审核',
+      '<b>镇</b>　审核跨乡分支；处理争议；检查佐证材料完整性',
+      '<b>县</b>　管理县域同姓分支；审核跨镇对接；维护县级索引',
+      '<b>市</b>　审核跨县迁徙分支；协调县级负责人；维护市级迁徙时间线',
+      '<b>省</b>　审核跨市、跨省对接；维护省级姓氏索引；组织重大争议复核'
+    ], p:'跨省对接须由迁出地与迁入地省级负责人<b>共同审核</b>。' }
+  ]},
+  { ch:'第三章　产生与任期', arts:[
+    { n:'第七条　产生程序', p:'自荐或族人提名 → 资格核验 → 公示 → 族人投票确认 → 正式任命。' },
+    { n:'第八条　任职条件', p:'熟悉本支世系或掌握相关旧谱；有时间参与核对与公告；无伪造资料、恶意删除记录等不良记录；宜搭配熟悉文字整理、旧谱识别或地图资料的人员。' },
+    { n:'第九条　任期与交接', p:'任期 2～3 年，可连任一次，村级可适当延长；换届须完成待审事项、资料、权限与历史记录交接；<b>离任后其审核记录继续保留，不得删除</b>。' },
+    { n:'第十条　罢免与补选', p:'长期不处理审核、连续不在线、伪造佐证、擅自合并分支或违规删除记录的，可由族人联名启动罢免；罢免须公示并复核，空缺按原程序补选。' }
+  ]},
+  { ch:'第四章　审核权限', arts:[
+    { n:'第十一条　分级审核', list:[
+      '普通新增：提交人填写，村级审核',
+      '村内世系调整：村级审核，提交人确认',
+      '跨村对接：双方村级负责人共同审核',
+      '跨乡、跨镇对接：相应两级负责人共同审核',
+      '跨县、市、省对接：双方上级负责人共同审核'
+    ], p:'涉及世系合并、远祖挂靠与跨支联谱，必须多人审核。' },
+    { n:'第十二条　权限边界', p:'负责人<b>可</b>审核记录、要求补充佐证、发起对接、组织复核、发布公告、标记待考证；<b>不得</b>删除他人记录、擅自合并分支、覆盖历史版本、代替族人确认血缘、隐藏异议意见。' },
+    { n:'第十三条　佐证要求', p:'提交关联审核时应尽量提供旧谱影印、碑记照片、迁徙记载、族老口述。自愿登记的 Y 染色体父系单倍群<b>仅作辅助</b>；与文字记载冲突时提示复核，不得据此强行认定或否定血缘。' },
+    { n:'第十四条　存疑处理', p:'资料不足或记载冲突时，保留多种说法、分别建立分支、标注「同源待考」，<b>不得强行挂接到同一祖先</b>。' }
+  ]},
+  { ch:'第五章　争议复核', arts:[
+    { n:'第十五条　三级复核', list:[
+      '一级：村级负责人与提交人核对',
+      '二级：乡、镇或县级负责人组织复核',
+      '三级：市、省级负责人连同族老及史料人员共同复核'
+    ] },
+    { n:'第十六条　争议留痕', p:'每次争议须保存异议人、异议内容、佐证依据、复核意见与处理结果；复核后仍不一致的，维持「待考证」状态。' }
+  ]},
+  { ch:'第六章　公告制度', arts:[
+    { n:'第十七条　公告内容', p:'应写明新增人物或分支、申请对接的分支、提交人／审核人／归档人、仍待考证内容、异议截止时间与复核方式。' },
+    { n:'第十八条　公告周期', list:[
+      '村级：有更新即公告',
+      '乡、镇、县：每月汇总',
+      '市、省：每季度汇总',
+      '年度：年底统一封版并发布年度卷'
+    ], p:'公告同步给相关族人，并在对应层级页面保留历史记录。' }
+  ]},
+  { ch:'第七章　数据与版本', arts:[
+    { n:'第十九条　记录留痕', p:'每条新增、修改、关联审核均保留提交人、审核人、归档人、时间戳、审核意见与材料摘要。' },
+    { n:'第二十条　作废规则', p:'任何人不得删除他人记录；自己提交的记录如需撤回，<b>只能标记「作废」</b>，原始内容与操作链继续保留，供争议核查。' },
+    { n:'第二十一条　年度封版', p:'《全国族谱大全 2027》《2028》等年度卷发布即锁定快照，后续修订进入下一年度版本，<b>旧版永久保留、不得覆盖</b>。' }
+  ]},
+  { ch:'第八章　监督与纪律', arts:[
+    { n:'第二十二条　族人监督', p:'全体族人有权查看审核记录、提出异议、要求补充材料，并对负责人履职情况进行监督。' },
+    { n:'第二十三条　违规处理', p:'对伪造资料、隐瞒异议、越权改谱、恶意作废他人记录等行为，视情节采取提醒、退回审核、暂停权限、罢免等处理；造成版本混乱的须组织复核并保留记录。' },
+    { n:'第二十四条　廉洁要求', p:'谱务原则上为义务服务；涉及捐资、印刷、祭祀等事项须公开账目，不得借族务经商牟利或为个人商业活动背书。' }
+  ]},
+  { ch:'第九章　附则', arts:[
+    { n:'第二十五条　公约修订', p:'可由各级负责人提出修订，经族人代表讨论、公示后生效；修订前后版本均予保留。' },
+    { n:'第二十六条　生效', p:'本公约自公示之日起施行，全体负责人及参与共建人员共同遵守。' }
+  ]}
+];
+
+function convHtml(){
+  return CONV.map(function(c){
+    var arts = c.arts.map(function(a){
+      return '<div class="conv-art">'
+        + '<div class="conv-n">'+esc(a.n)+'</div>'
+        + (a.list ? '<ul class="conv-list">'+a.list.map(function(li){ return '<li>'+li+'</li>'; }).join('')+'</ul>' : '')
+        + (a.p ? '<p>'+a.p+'</p>' : '')
+        + '</div>';
+    }).join('');
+    return '<div class="conv-ch"><h3>'+esc(c.ch)+'</h3>'+arts+'</div>';
+  }).join('');
+}
+
+function viewAbout(){
+  var tab = S.aboutTab || 'basic';
+  var tabs = [
+    { k:'basic', n:'共建规则' },
+    { k:'conv', n:'负责人公约' },
+    { k:'flow', n:'提核归' },
+    { k:'evid', n:'佐证存证' },
+    { k:'year', n:'年度封版' }
+  ];
+  var tabBar = '<div class="subtabs">'+tabs.map(function(t){
+    return '<button class="subtab'+(t.k===tab?' on':'')+'" data-about="'+t.k+'">'+t.n+'</button>';
+  }).join('')+'</div>';
+
+  var body = '';
+
+  if(tab === 'basic'){
+    var items = [
+      { n:'01', t:'血源校验 · 治「乱接祖先」', pain:'口述对接、同姓即联，几代之后谱就失真',
+        body:'联谱时同时提交旧谱影印、碑记、族老口述与 Y 染色体单倍群。<b>标记不一致时给核对人强预警，但不作唯一判定</b>——证据由人判，机器只提示。' },
+      { n:'02', t:'迁徙时空轴 · 治「跨地对接看不清」', pain:'只知道「从河南南迁」，说不清哪一支对得上',
+        body:'每支记录迁出地、迁入地与年代，自动生成时间轴。检索同姓时，<b>轨迹重合的异地分支优先推荐</b>，先去翻看再决定是否申请对接。' },
+      { n:'03', t:'溯源快照 · 治「改动无据、年度卷被覆盖」', pain:'谁改的、何时核的说不清；年度卷发出去就改动不了',
+        body:'每条记录按 <b>提 → 核 → 归 → 告</b> 落摘要，撤回改为<b>标记作废</b>而不抹除；年度卷封版后锁定，续修进入下一年卷。' }
+    ];
+    body = items.map(function(it){
+      return '<div class="card" style="margin-bottom:10px">'
+        + '<div style="display:flex;gap:10px;align-items:flex-start">'
+        +   '<span style="font-family:var(--serif);font-size:20px;color:#d8c9a8;line-height:1.1">'+it.n+'</span>'
+        +   '<div style="flex:1;min-width:0">'
+        +     '<b style="font-family:var(--serif);font-size:15px">'+esc(it.t)+'</b>'
+        +     '<div style="font-size:11.5px;color:var(--seal);margin-top:2px">'+esc(it.pain)+'</div>'
+        +     '<div style="font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.75">'+it.body+'</div>'
+        +   '</div>'
+        + '</div></div>';
+    }).join('')
+    + '<div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+    +   '<span>负责人管流程、证据和公告，不垄断血缘结论；层级越高，越侧重跨支、跨地区协调复核。</span></div>';
+  }
+
+  if(tab === 'conv'){
+    body = '<div class="card" style="padding:16px 15px">'
+      + '<div style="text-align:center;margin-bottom:14px">'
+      +   '<div style="font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:.1em">族谱负责人管理公约</div>'
+      +   '<div style="font-size:11px;color:var(--ink3);margin-top:4px;letter-spacing:.1em">九章 · 二十六条</div>'
+      + '</div>'
+      + '<div class="conv-wrap">'+convHtml()+'</div>'
+      + '<div class="rec-acts" style="margin-top:14px">'
+      +   '<button class="btn btn-s" data-go="#/notice">查看负责人名单</button>'
+      +   '<button class="btn btn-s btn-g" data-objection="1">提交异议 / 申请复核</button>'
+      +   '<button class="btn btn-s" data-snap="r-bogang">看一条溯源链</button>'
+      + '</div>'
+      + '</div>'
+      + '<div class="tip" style="margin-top:12px">'
+      +   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+      +   '<span>公约可由各级负责人提出修订，经族人代表讨论、公示后生效；<b>修订前后版本均予保留</b>。</span>'
+      + '</div>';
+  }
+
+  if(tab === 'flow'){
+    body = '<div class="card">'
+      + '<div class="flow">'
+      +   '<div class="flow-step done"><div class="ring">提</div><b>张三提交</b><span>填世系</span></div>'
+      +   '<div class="flow-step done"><div class="ring">核</div><b>张四核对</b><span>比旧谱</span></div>'
+      +   '<div class="flow-step now"><div class="ring">归</div><b>张五归档</b><span>入索引</span></div>'
+      +   '<div class="flow-step"><div class="ring">告</div><b>逐级公告</b><span>通知下级</span></div>'
+      + '</div></div>'
+      + '<div class="sec"><div class="sec-h"><h2>分级审核对照</h2></div>'
+      +   '<div class="card"><div class="chain">'
+      +     '<div class="ch acc"><div class="ch-dot">村</div><div class="ch-t"><b>普通新增 · 村内调整</b></div><div class="ch-d">提交人填写 → 村级主负责人核对 → 提交人确认</div></div>'
+      +     '<div class="ch acc"><div class="ch-dot">镇</div><div class="ch-t"><b>跨村 · 跨乡对接</b></div><div class="ch-d">双方村级共同审核 → 镇级复核佐证完整性</div></div>'
+      +     '<div class="ch acc"><div class="ch-dot">县</div><div class="ch-t"><b>跨镇对接</b></div><div class="ch-d">县级组织复核 → 维护县域分支索引</div></div>'
+      +     '<div class="ch wait"><div class="ch-dot">省</div><div class="ch-t"><b>跨市 · 跨省联谱</b></div><div class="ch-d">迁出地与迁入地省级负责人共同审核，不得单方决定</div></div>'
+      +   '</div></div>'
+      + '</div>'
+      + '<div class="tip" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+      +   '<span>资料不足时标「待考证」，<b>不得强行接谱</b>；争议按村 → 乡镇县 → 省市三级复核，仍不一致则并存两说。</span></div>';
+  }
+
+  if(tab === 'evid'){
+    body = '<div class="ev-grid">'
+      + '<div class="ev-item"><span class="ev-ic ev-ok">谱</span><span style="min-width:0"><b>旧谱影印</b><small>乾隆／光绪／1998 三修，可 OCR 提取世次</small></span></div>'
+      + '<div class="ev-item"><span class="ev-ic ev-ok">碑</span><span style="min-width:0"><b>碑记 · 祠堂记</b><small>祠堂重修碑、墓碑，含迁出时间</small></span></div>'
+      + '<div class="ev-item"><span class="ev-ic ev-ok">述</span><span style="min-width:0"><b>族老口述</b><small>录音 + 口述人，仅作辅助</small></span></div>'
+      + '<div class="ev-item"><span class="ev-ic ev-warn">Y</span><span style="min-width:0"><b>Y 单倍群</b><small>自愿登记，冲突时提示复核</small></span></div>'
+      + '</div>'
+      + '<div class="sec"><div class="sec-h"><h2>存证规则</h2></div>'
+      +   '<div class="card"><div class="chain">'
+      +     '<div class="ch acc"><div class="ch-dot">提</div><div class="ch-t"><b>提交即落摘要</b></div><div class="ch-d">提交人 · 时间 · 材料清单 → 生成摘要</div></div>'
+      +     '<div class="ch acc"><div class="ch-dot">核</div><div class="ch-t"><b>核对意见留痕</b></div><div class="ch-d">比对结果、退回理由、补充材料一并留存</div></div>'
+      +     '<div class="ch acc"><div class="ch-dot">撤</div><div class="ch-t"><b>撤回＝标记作废</b></div><div class="ch-d">不抹除，历史链与佐证继续可查</div></div>'
+      +   '</div></div>'
+      + '</div>'
+      + '<div class="tip" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>'
+      +   '<span>摘要为前端演示值；正式版由服务端签发并存证，任何改动都会使摘要变化，可作为争议核验依据。</span></div>';
+  }
+
+  if(tab === 'year'){
+    body = '<div class="lockbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>'
+      + '<span><b>每年 12 月 31 日 24:00 自动封版</b>，次年 1 月 1 日发布年度卷</span></div>'
+      + '<div class="card"><div class="chain">'
+      +   '<div class="ch acc"><div class="ch-dot">一</div><div class="ch-t"><b>一级索引 · 行政区划</b></div><div class="ch-d">省 → 市 → 县 → 镇 → 乡 → 村，逐级折叠</div></div>'
+      +   '<div class="ch acc"><div class="ch-dot">二</div><div class="ch-t"><b>二级索引 · 姓氏拼音</b></div><div class="ch-d">地域之下按姓氏拼音 A—Z 排序</div></div>'
+      +   '<div class="ch acc"><div class="ch-dot">封</div><div class="ch-t"><b>封版锁定快照</b></div><div class="ch-d">《全国族谱大全 2027》成卷后只读，摘要可核</div></div>'
+      +   '<div class="ch wait"><div class="ch-dot">续</div><div class="ch-t"><b>续修进入下一年卷</b></div><div class="ch-d">旧卷永久保留，不被覆盖</div></div>'
+      + '</div></div>'
+      + '<div class="rec-acts" style="margin-top:12px"><button class="btn btn-s btn-p" data-go="#/archive">查看年度卷</button></div>'
+      + '<div class="sec"><div class="sec-h"><h2>数据口径说明</h2></div>'
+      + '<div class="card" style="font-size:12px;color:var(--ink2);line-height:1.8">本页为交互原型：族谱、世系、负责人、时间均为示例数据，上传材料仅在本机预览、不会真正上传；摘要由前端模拟生成，正式版由服务端签发并存证。</div>'
+      + '</div>';
+  }
+
+  return '<div style="padding-top:6px">'
+    + pageHead('共建规则与公约', '#/home')
+    + '<div class="crumb">规则 · 公约 · 流程 · 存证 · 封版</div>'
+    + tabBar
+    + body
+    + '</div>';
+}
+
+/* ---------- 11.1 视图：我的共建 ---------- */
+function taskRows(n){
+  var list = n ? REVIEW_TASKS.slice(0, n) : REVIEW_TASKS;
+  return list.map(function(t){
+    var stBadge = t.status==='已完成' ? '<span class="badge b-ok">已完成</span>'
+                : (t.status==='待归档' ? '<span class="badge b-wait">待归档</span>' : '<span class="badge b-hit">待核</span>');
+    return '<div class="task">'
+      + '<div class="task-ic '+t.cls+'">'+t.type+'</div>'
+      + '<div class="task-b"><p>'+esc(t.title)+'</p><small>'+esc(t.meta)+'</small></div>'
+      + stBadge
+      + '</div>';
+  }).join('');
+}
+
+function viewMine(){
+  var active = S.records.filter(function(r){ return !S.voided[r.id]; });
+  var voids = S.records.filter(function(r){ return S.voided[r.id]; });
+
+  var items = active.length ? active.map(function(r){
+    return '<div class="mine-item">'
+      + lvChip(r.scope,true)
+      + '<div class="mine-b"><p>'+esc(r.title)+'</p><small>'+esc(r.path.join(' · '))+' · 待核 · 由我添加</small></div>'
+      + '<button class="del" data-void="'+r.id+'">撤回</button>'
+      + '</div>';
+  }).join('') : '';
+
+  var voidItems = voids.length ? voids.map(function(r){
+    return '<div class="mine-item void">'
+      + lvChip(r.scope,false)
+      + '<div class="mine-b"><p>'+esc(r.title)+'</p><small>已作废 · 不再出现在检索，溯源链与佐证仍保留</small></div>'
+      + '<button class="del" style="color:var(--ink2);border-color:var(--line)" data-snap="'+r.id+'">溯源</button>'
+      + '</div>';
+  }).join('') : '';
+
+  var obs = S.objections.length ? S.objections.map(function(o){
+    return '<div class="task">'
+      + '<div class="task-ic ic-t">异</div>'
+      + '<div class="task-b"><p>'+esc(o.target)+' · '+esc(o.type)+'</p>'
+      +   '<small>'+esc(o.date)+' · 复审层级：'+esc(o.lv)+' · '+esc(o.text.slice(0,28))+(o.text.length>28?'…':'')+'</small></div>'
+      + '<span class="badge b-wait">'+esc(o.status)+'</span>'
+      + '</div>';
+  }).join('') : '';
+
+  var others = [
+    { t:'壆岗村龙氏', p:'广东省 深圳市 宝安区 沙井街道 壆岗村', s:'village', by:'龙锦堂' },
+    { t:'沙井龙氏合族', p:'广东省 深圳市 宝安区 沙井街道', s:'town', by:'龙海筹' },
+    { t:'宝安龙氏', p:'广东省 深圳市 宝安区', s:'county', by:'龙伯谦' }
+  ].map(function(o){
+    return '<div class="mine-item">'
+      + lvChip(o.s,true)
+      + '<div class="mine-b"><p>'+esc(o.t)+'</p><small>'+esc(o.p)+' · 由 '+esc(o.by)+' 添加</small></div>'
+      + '<span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>不可删</span>'
+      + '</div>';
+  }).join('');
+
+  return '<div style="padding-top:6px">'
+    + pageHead('我的共建', '#/home')
+    + '<div class="crumb">龙小明 · 壆岗村龙氏 第 18 世</div>'
+    + '<div class="card" style="background:linear-gradient(160deg,#fffdf8,#f7efe0)">'
+    +   '<div style="display:flex;gap:12px;align-items:center">'
+    +     '<div class="avatar" style="width:44px;height:44px;font-size:16px;font-family:var(--serif)">龙</div>'
+    +     '<div><b style="font-family:var(--serif);font-size:16px">龙小明</b>'
+    +       '<div style="font-size:11.5px;color:var(--ink3)">广东省深圳市宝安区沙井街道壆岗村 · 已核实为本谱第 18 世</div></div>'
+    +   '</div>'
+    +   '<div class="stat3">'
+    +     '<div><b>'+active.length+'</b><span>我添加的分支</span></div>'
+    +     '<div><b>'+(2 + active.length)+'</b><span>待核 / 待归档</span></div>'
+    +     '<div><b>'+voids.length+'</b><span>已作废（留存）</span></div>'
+    +   '</div>'
+    + '</div>'
+
+    + '<div class="sec"><div class="sec-h"><h2>我添加的族谱</h2><span class="more">撤回即作废，不抹除</span></div>'
+    +   '<div class="card" style="padding:4px 14px">'
+    +     (items || '<div style="padding:22px 0 14px;text-align:center;font-size:12.5px;color:var(--ink3)">还没有添加记录<br>从查谱页输入姓氏即可发起</div>')
+    +     '<div class="rec-acts" style="padding:10px 0 12px"><button class="btn btn-s btn-p" data-add="龙">继续添加</button>'
+    +       '<button class="btn btn-s" data-go="#/home">去查谱</button></div>'
+    +   '</div>'
+    + '</div>'
+
+    + (voidItems ? '<div class="sec"><div class="sec-h"><h2>已作废记录</h2><span class="more">溯源链保留</span></div>'
+    +   '<div class="card" style="padding:4px 14px">'+voidItems+'</div></div>' : '')
+
+    + '<div class="sec"><div class="sec-h"><h2>我提交的异议</h2><span class="more">按公约三级复核</span></div>'
+    +   '<div class="card" style="padding:4px 14px">'
+    +     (obs || '<div style="padding:20px 0;text-align:center;font-size:12.5px;color:var(--ink3)">暂无异议记录</div>')
+    +     '<div class="rec-acts" style="padding:8px 0 12px"><button class="btn btn-s btn-g" data-objection="1">提交异议 / 申请复核</button></div>'
+    +   '</div>'
+    + '</div>'
+
+    + '<div class="sec"><div class="sec-h"><h2>他人共建（不可删减）</h2><span class="more">共建共护</span></div>'
+    +   '<div class="card" style="padding:4px 14px">'+others+'</div>'
+    + '</div>'
+
+    + '<div class="sec"><div class="sec-h"><h2>我的审核进度</h2><span class="more"><a href="#/review">全部</a></span></div>'
+    +   '<div class="card" style="padding:4px 14px">'+taskRows(3)+'</div>'
+    + '</div>'
+    + '</div>';
+}
+
+/* ---------- 12. 路由 ---------- */
+var app = document.getElementById('app');
+
+function setTab(name){
+  var tabs = document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab')===name);
+  }
+}
+
+function render(){
+  var h = (location.hash || '#/home').replace(/^#/,'');
+  var path = h.split('?')[0];
+  var surname = qs('s');
+  var html = '';
+  var tabName = 'home';
+
+  if(path === '/home' || path === '/' || path === ''){
+    html = viewHome(); tabName = 'home';
+  } else if(path === '/result'){
+    html = viewResult(surname || '龙'); tabName = 'home';
+  } else if(path.indexOf('/tree/') === 0){
+    html = viewTree(path.replace('/tree/','')); tabName = 'home';
+  } else if(path.indexOf('/snapshot/') === 0){
+    html = viewSnapshot(path.replace('/snapshot/','')); tabName = 'home';
+  } else if(path === '/add'){
+    html = viewAdd(surname || '龙'); tabName = 'home';
+  } else if(path === '/review'){
+    html = viewReview(); tabName = 'review';
+  } else if(path === '/notice'){
+    html = viewNotice(); tabName = 'home';
+  } else if(path === '/archive'){
+    html = viewArchive(); tabName = 'archive';
+  } else if(path === '/mine'){
+    html = viewMine(); tabName = 'mine';
+  } else if(path === '/about'){
+    html = viewAbout(); tabName = 'home';
+  } else {
+    html = viewHome();
+  }
+  app.innerHTML = html;
+  setTab(tabName);
+  window.scrollTo(0,0);
+  bindView();
+}
+
+/* ---------- 13. 视图内事件 ---------- */
+function bindView(){
+  var f = document.getElementById('searchForm');
+  if(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = (document.getElementById('surnameInput').value || '').trim().replace(/氏$/,'');
+      if(!v){ toast('请输入姓氏'); return; }
+      location.hash = '#/result?s=' + encodeURIComponent(v);
+    });
+  }
+
+  var lvPick = document.getElementById('lvPick');
+  if(lvPick){
+    lvPick.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-lv]');
+      if(!b || b.disabled) return;
+      var all = lvPick.querySelectorAll('button');
+      for(var i=0;i<all.length;i++) all[i].classList.remove('on');
+      b.classList.add('on');
+    });
+  }
+
+  var btnSubmit = document.getElementById('btnSubmitAdd');
+  if(btnSubmit){
+    btnSubmit.addEventListener('click', function(){
+      var sur = (document.getElementById('fSur').value||'').trim().replace(/氏$/,'');
+      var title = (document.getElementById('fTitle').value||'').trim();
+      if(!sur){ toast('请填写姓氏'); return; }
+      if(!title){ toast('请填写支系名称'); return; }
+      var lvBtn = document.querySelector('#lvPick button.on');
+      var scope = lvBtn ? lvBtn.getAttribute('data-lv') : 'village';
+      var L = loc();
+      var pathMap = { village:L.path.slice(0,5), township:L.path.slice(0,4), town:L.path.slice(0,4),
+                      county:L.path.slice(0,3), city:L.path.slice(0,2), province:L.path.slice(0,1) };
+      var founder = (document.getElementById('fFounder').value||'').trim() || '待考';
+      var gen = parseInt(document.getElementById('fGen').value,10) || 1;
+      var routeRaw = (document.getElementById('fRoute').value||'').trim();
+      var intro = (document.getElementById('fIntro').value||'').trim() || '由本机用户提交，待本级负责人核对世系。';
+      var today = new Date();
+      var ds = today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
+
+      S.records.push({
+        id:'r-me-'+Date.now(), surname:sur, title:title, scope:scope,
+        path:pathMap[scope], hall:(document.getElementById('fHall').value||'').trim() || '待考',
+        founder:founder, gen:gen, members:1, branches:0,
+        updated:ds, by:'龙小明（我）', status:'pending',
+        route: routeRaw ? routeRaw.split(/[→>、,，]/).map(function(s){return s.trim();}).filter(Boolean) : [L.path[0]],
+        intro:intro, mine:true
+      });
+      save();
+      toast('已提交，进入「核」流程，等待本级负责人核对');
+      setTimeout(function(){ location.hash = '#/review'; }, 900);
+    });
+  }
+
+  var btnMid = document.getElementById('btnMid');
+  if(btnMid){
+    btnMid.addEventListener('click', function(){
+      var m = document.getElementById('midGen');
+      if(!m) return;
+      var open = !m.classList.contains('hide');
+      m.classList.toggle('hide', open);
+      btnMid.textContent = open ? ('展开中间 '+(LINEAGE_BOGANG.length-3)+' 世 ↓') : '收起中间世代 ↑';
+    });
+  }
+}
+
+/* 全局委托：data-go / data-search / data-add / data-tree / data-request / data-del / data-year / data-py / data-acc / data-loc / data-sheet */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-go],[data-search],[data-add],[data-tree],[data-request],[data-del],[data-void],[data-year],[data-py],[data-acc],[data-loc],[data-sheet],[data-snap],[data-evidence],[data-sheet-close],[data-about],[data-objection]');
+  if(!t) return;
+
+  if(t.hasAttribute('data-sheet-close')){
+    document.getElementById('mask').classList.remove('on'); return;
+  }
+  if(t.hasAttribute('data-about')){
+    S.aboutTab = t.getAttribute('data-about');
+    render();
+    return;
+  }
+  if(t.hasAttribute('data-objection')){
+    openObjection();
+    return;
+  }
+  if(t.hasAttribute('data-snap')){
+    location.hash = '#/snapshot/'+t.getAttribute('data-snap'); return;
+  }
+  if(t.hasAttribute('data-evidence')){
+    openEvidence(t.getAttribute('data-evidence')); return;
+  }
+
+  if(t.hasAttribute('data-go')){
+    location.hash = t.getAttribute('data-go'); return;
+  }
+  if(t.hasAttribute('data-search')){
+    location.hash = '#/result?s='+encodeURIComponent(t.getAttribute('data-search')); return;
+  }
+  if(t.hasAttribute('data-add')){
+    location.hash = '#/add?s='+encodeURIComponent(t.getAttribute('data-add')); return;
+  }
+  if(t.hasAttribute('data-tree')){
+    location.hash = '#/tree/'+t.getAttribute('data-tree'); return;
+  }
+  if(t.hasAttribute('data-request')){
+    openEvidence(t.getAttribute('data-request'), 'request');
+    return;
+  }
+  if(t.hasAttribute('data-void')){
+    var vid = t.getAttribute('data-void');
+    S.voided[vid] = 1;
+    save(); render();
+    toast('已标记作废，不再出现在检索；溯源链与佐证仍可追溯');
+    return;
+  }
+  if(t.hasAttribute('data-del')){
+    var did = t.getAttribute('data-del');
+    S.deleted[did] = 1;
+    S.records = S.records.filter(function(x){ return x.id !== did; });
+    save(); render();
+    toast('已删除我自己添加的族谱');
+    return;
+  }
+  if(t.hasAttribute('data-year')){
+    S.year = parseInt(t.getAttribute('data-year'),10) || 2027;
+    S.openAcc = {}; render(); return;
+  }
+  if(t.hasAttribute('data-py')){
+    var L = t.getAttribute('data-py');
+    if(t.classList.contains('off')){ toast('该字母暂无收录姓氏'); return; }
+    S.pinyinLetter = L; render(); return;
+  }
+  if(t.hasAttribute('data-acc')){
+    var key = t.getAttribute('data-acc');
+    S.openAcc[key] = !S.openAcc[key];
+    var box = document.getElementById(key);
+    if(box){
+      box.classList.toggle('hide', !S.openAcc[key]);
+      if(t.classList.contains('acc-h')){ t.parentElement.classList.toggle('open', S.openAcc[key]); }
+    } else {
+      t.parentElement.classList.toggle('open', S.openAcc[key]);
+    }
+    return;
+  }
+  if(t.hasAttribute('data-sheet') || t.hasAttribute('data-loc')){
+    openLocSheet(); return;
+  }
+});
+
+/* ---------- 14. 定位切换浮层 ---------- */
+function openLocSheet(){
+  var mask = document.getElementById('mask');
+  var sheet = document.getElementById('sheet');
+  var cur = loc();
+  var items = LOC_PRESETS.map(function(p, i){
+    var on = (p.id===cur.id) ? ' cur' : '';
+    return '<button class="sheet-item'+on+'" data-locset="'+p.id+'">'
+      + '<span class="lv lv-'+Math.min(i+1,6)+'">'+p.path[p.path.length-1].charAt(0)+'</span>'
+      + '<span class="si-b"><b>'+esc(p.label)+'</b><span>'+esc(p.addr)+' · '+esc(p.note)+'</span></span>'
+      + (p.id===cur.id ? '<span class="badge b-hit">当前</span>' : '')
+      + '</button>';
+  }).join('');
+
+  sheet.innerHTML = '<h3>切换定位</h3>'
+    + '<p>族谱匹配以定位为准：村 → 乡 → 镇 → 县 → 市 → 省 逐级就近。</p>'
+    + items
+    + '<button class="btn btn-p" style="width:100%;margin-top:14px;padding:11px" data-sheet-close="1">关闭</button>';
+
+  mask.classList.add('on');
+  sheet.querySelectorAll('[data-locset]').forEach(function(b){
+    b.addEventListener('click', function(){
+      S.locId = b.getAttribute('data-locset');
+      save();
+      mask.classList.remove('on');
+      var p = loc();
+      toast('定位已切换：'+p.path.join(' · '));
+      if((location.hash||'').indexOf('/result')>=0){
+        var s = qs('s') || '龙';
+        location.hash = '#/result?s='+encodeURIComponent(s);
+      } else { render(); }
+    });
+  });
+  sheet.querySelector('[data-sheet-close]').addEventListener('click', function(){
+    mask.classList.remove('on');
+  });
+}
+document.getElementById('mask').addEventListener('click', function(e){
+  if(e.target.id==='mask') this.classList.remove('on');
+});
+document.getElementById('btnLoc').addEventListener('click', openLocSheet);
+document.getElementById('brandHome').addEventListener('click', function(){ location.hash = '#/home'; });
+
+/* ---------- 15. 启动 ---------- */
+load();
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
